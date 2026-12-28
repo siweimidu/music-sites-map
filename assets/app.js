@@ -13,12 +13,12 @@
   const LANGS = ["zh-CN", "zh-TW", "en", "vi", "ko", "ja"];
   const CAT_LABEL = { 直下: "DIRECT", 无损: "LOSSLESS", 国际: "GLOBAL", 合法: "LICENSED", 工具: "TOOLS", 其它: "OTHER" };
   const TITLES = {
-    "zh-CN": "音乐站地图 · 151 个候选实测，只有 84 个能用",
-    "zh-TW": "音樂站地圖 · 151 個候選實測，只有 84 個能用",
-    en: "Free music download map · 151 tested, only 84 survived",
-    vi: "Bản đồ tải nhạc miễn phí · thử 151, chỉ 84 dùng được",
-    ko: "무료 음악 다운로드 지도 · 151개 검증, 84개만 사용 가능",
-    ja: "無料音楽ダウンロード地図 · 151 件検証、使えるのは 84 件",
+    "zh-CN": "84 个音乐聚合导航 · 免费音乐下载站",
+    "zh-TW": "84 個音樂聚合導航 · 免費音樂下載站",
+    "en": "84 music sites, all tested and working",
+    "vi": "84 trang nghe nhạc, đã thử và dùng được",
+    "ko": "무료 음악 사이트 84곳, 직접 확인 완료",
+    "ja": "無料音楽サイト 84 件、動作確認済み"
   };
 
   let lang = "zh-CN";
