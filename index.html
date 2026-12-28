@@ -1,12 +1,12 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>音乐站地图 · 150+ 个免费音乐下载站实测</title>
-<meta name="description" content="150 个免费音乐下载站逐条实测，96 个在线、18 个需过验证、37 个已失效。按直下、无损、国际、合法可商用、开源工具分类的导航。" />
-<meta property="og:title" content="音乐站地图 · 150+ 个免费音乐下载站实测" />
-<meta property="og:description" content="96 个在线可用、18 个需过验证、37 个已失效，全部站点逐条实测。" />
+<meta name="description" content="150+ 个免费音乐下载站逐条实测，84 个当场可用的导航。支持简体中文、繁體中文、English、Tiếng Việt、한국어、日本語。" />
+<meta property="og:title" content="免费音乐下载站地图 · 150+ 站点实测" />
+<meta property="og:description" content="151 个候选逐条实测，84 个当场可用，按直下、无损、转码、可商用、工具分类。" />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#faf9f5" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23faf9f5'/%3E%3Cpath d='M13 22V11l9-2v11' stroke='%23c96442' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.6' cy='22.4' r='2.9' fill='%23c96442'/%3E%3Ccircle cx='19.6' cy='20.4' r='2.9' fill='%23c96442'/%3E%3C/svg%3E" />
@@ -543,90 +543,221 @@ body::before {
   .display .line > span { transform: none; }
   .card { opacity: 1; transform: none; }
 }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  max-width: 1560px;
+  margin: 0 auto var(--s3);
+  flex-wrap: wrap;
+}
+.toolbar .eyebrow { margin: 0; }
+.toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.gh-btn,
+.lang__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--t-fast) linear, color var(--t-fast) linear, border-color var(--t-fast) linear;
+}
+.gh-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.gh-btn:hover,
+.lang__btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lang__globe { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.lang__chev { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; opacity: .65; }
+.lang { position: relative; }
+.lang__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 196px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--white);
+  border: 1.5px solid var(--line-2);
+  border-radius: 14px;
+  box-shadow: var(--sh-2);
+  z-index: 60;
+}
+.lang__menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.lang__menu button em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-4);
+}
+.lang__menu button:hover { background: var(--bg-2); }
+.lang__menu button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.lang__menu button[aria-selected="true"] em { color: rgba(255, 255, 255, .62); }
+@media (max-width: 720px) {
+  .toolbar { margin-bottom: 10px; gap: 8px; }
+  .toolbar .eyebrow { font-size: 12px; }
+  .gh-btn, .lang__btn { height: 34px; padding: 0 11px; font-size: 12.5px; }
+  .gh-btn span { display: none; }
+  .gh-btn { width: 34px; padding: 0; justify-content: center; }
+  .lang__menu { right: -4px; min-width: 176px; }
+  .lang__menu button { font-size: 13.5px; padding: 10px 10px; }
+}
+@media (max-width: 420px) {
+  .lang__btn span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .display { font-size: clamp(38px, 10.5vw, 52px); }
+  .note__list li { font-size: 14.5px; }
+  .footer__line { font-size: 13.5px; }
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#grid">跳到站点列表</a>
+<a class="skip" href="#grid" data-i18n="skip">跳到站点列表</a>
 
 <header class="masthead" id="top">
+
+  <div class="toolbar">
+    <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="eyebrow">独立实测 · 2026-12-28 复核</span></p>
+
+    <div class="toolbar__actions">
+      <a class="gh-btn" href="https://github.com/siweimidu" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span data-i18n="github">我的 GitHub</span>
+      </a>
+
+      <div class="lang" id="lang">
+        <button class="lang__btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+          <span id="lang-cur">简体中文</span>
+          <svg class="lang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang__menu" id="lang-menu" role="listbox" aria-label="Language" hidden>
+          <li><button role="option" data-lang="zh-CN" aria-selected="true">简体中文<em>Chinese</em></button></li>
+          <li><button role="option" data-lang="zh-TW" aria-selected="false">繁體中文<em>Chinese</em></button></li>
+          <li><button role="option" data-lang="en" aria-selected="false">English<em>English</em></button></li>
+          <li><button role="option" data-lang="vi" aria-selected="false">Tiếng Việt<em>Vietnamese</em></button></li>
+          <li><button role="option" data-lang="ko" aria-selected="false">한국어<em>Korean</em></button></li>
+          <li><button role="option" data-lang="ja" aria-selected="false">日本語<em>Japanese</em></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <div class="masthead__inner">
     <div class="masthead__lead">
-      <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>独立实测 · 2026-12-28 复核</p>
       <h1 class="display">
-        <span class="line"><span>免费音乐</span></span>
-        <span class="line"><span>下载站地图</span></span>
+        <span class="line"><span data-i18n="h1a">免费音乐</span></span>
+        <span class="line"><span data-i18n="h1b">下载站地图</span></span>
       </h1>
-      <p class="lede">150+ 个站点逐条跑过 HTTP、搜索接口与真实浏览器实点，只留下当场能正常打开的。按能不能直接下、要不要注册、能否商用分成五类。</p>
+      <p class="lede" data-i18n="lede">150+ 个站点逐条跑过 HTTP、搜索接口与真实浏览器实点，只留下当场能正常打开的。按能不能直接下、要不要注册、能否商用分成五类。</p>
     </div>
 
-    <aside class="stats" aria-label="实测统计">
+    <aside class="stats" aria-label="stats">
       <div class="stat">
         <span class="stat__num" data-count="151">0</span>
-        <span class="stat__label">候选实测</span>
+        <span class="stat__label" data-i18n="statTested">候选实测</span>
       </div>
       <div class="stat">
         <span class="stat__num" data-count="84">0</span>
-        <span class="stat__label">收录可用</span>
+        <span class="stat__label" data-i18n="statOnline">收录可用</span>
       </div>
       <div class="stat">
         <span class="stat__num" data-count="59">0</span>
-        <span class="stat__label">精选条目</span>
+        <span class="stat__label" data-i18n="statCurated">精选条目</span>
       </div>
       <div class="stat">
         <span class="stat__num" data-count="5">0</span>
-        <span class="stat__label">用途分类</span>
+        <span class="stat__label" data-i18n="statCats">用途分类</span>
       </div>
     </aside>
   </div>
 
   <div class="ticker" aria-hidden="true">
-    <div class="ticker__track"><span>直下 20</span><span>无损 15</span><span>国际转码 27</span><span>可商用 18</span><span>工具 4</span><span class="ticker__note">84 个站全部当场验证可打开</span></div>
+    <div class="ticker__track">
+      <span><span data-i18n="tickDirect">直下</span> <b>20</b></span>
+      <span><span data-i18n="tickLossless">无损</span> <b>15</b></span>
+      <span><span data-i18n="tickGlobal">国际转码</span> <b>27</b></span>
+      <span><span data-i18n="tickLicensed">可商用</span> <b>18</b></span>
+      <span><span data-i18n="tickTools">工具</span> <b>4</b></span>
+      <span class="ticker__note" data-i18n="tickNote">84 个站全部当场验证可打开</span>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="controls" aria-label="搜索与筛选">
+  <section class="controls" aria-label="search and filter">
     <div class="controls__inner">
       <div class="search" role="search">
         <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-        <input id="q" type="search" placeholder="搜站名、域名或用途，比如「无损」「flac」「周刊」" autocomplete="off" aria-label="搜索站点" />
+        <input id="q" type="search" data-i18n-ph="search" placeholder="搜站名、域名或用途，比如「无损」「flac」" autocomplete="off" aria-label="search" />
         <kbd class="search__hint">/</kbd>
       </div>
-      <div class="chips" id="chips" role="tablist" aria-label="按用途筛选">
-        <button class="chip is-active" data-cat="all" role="tab" aria-selected="true">全部<em id="c-all">0</em></button>
-        <button class="chip" data-cat="直下" role="tab" aria-selected="false">直接下<em id="c-直下">0</em></button>
-        <button class="chip" data-cat="无损" role="tab" aria-selected="false">无损<em id="c-无损">0</em></button>
-        <button class="chip" data-cat="国际" role="tab" aria-selected="false">国际转码<em id="c-国际">0</em></button>
-        <button class="chip" data-cat="合法" role="tab" aria-selected="false">可商用<em id="c-合法">0</em></button>
-        <button class="chip" data-cat="工具" role="tab" aria-selected="false">工具<em id="c-工具">0</em></button>
+      <div class="chips" id="chips" role="tablist" aria-label="filter">
+        <button class="chip is-active" data-cat="all" role="tab" aria-selected="true"><span data-i18n="chipAll">全部</span><em id="c-all">0</em></button>
+        <button class="chip" data-cat="直下" role="tab" aria-selected="false"><span data-i18n="chipDirect">直接下</span><em id="c-直下">0</em></button>
+        <button class="chip" data-cat="无损" role="tab" aria-selected="false"><span data-i18n="chipLossless">无损</span><em id="c-无损">0</em></button>
+        <button class="chip" data-cat="国际" role="tab" aria-selected="false"><span data-i18n="chipGlobal">国际转码</span><em id="c-国际">0</em></button>
+        <button class="chip" data-cat="合法" role="tab" aria-selected="false"><span data-i18n="chipLicensed">可商用</span><em id="c-合法">0</em></button>
+        <button class="chip" data-cat="工具" role="tab" aria-selected="false"><span data-i18n="chipTools">工具</span><em id="c-工具">0</em></button>
       </div>
     </div>
   </section>
 
-  <section class="grid" id="grid" aria-label="站点列表"></section>
+  <section class="grid" id="grid" aria-label="sites"></section>
 
-  <p class="empty" id="empty" hidden>没有匹配的站点。换个词，或点「全部」。</p>
+  <p class="empty" id="empty" hidden data-i18n="empty">没有匹配的站点。换个词，或点「全部」。</p>
 
-  <section class="note" aria-label="怎么测的">
-    <h2 class="section-title">怎么测的</h2>
+  <section class="note" aria-label="method">
+    <h2 class="section-title" data-i18n="noteTitle">怎么测的</h2>
     <ol class="note__list">
-      <li><b>HTTP 层</b>：150 个域名逐个请求，记状态码、标题、广告联盟脚本命中和音频链接数。</li>
-      <li><b>对照层</b>：同一站用真歌名和随机乱码各搜一次，比音频链接增量，防止把导航里的「下载」二字当能力。</li>
-      <li><b>浏览器层</b>：70 多个站真开真搜，输「稻香」数命中、下载词和音频锚点。</li>
-      <li><b>收录标准</b>：只收当场能正常打开的站。命令行判死的会用真实浏览器再复查一遍，浏览器仍停在验证页或打不开的直接剔除，不上榜。</li>
+      <li data-i18n="note1">HTTP 层：151 个域名逐个请求，记状态码、标题、广告联盟脚本命中与音频链接数。</li>
+      <li data-i18n="note2">对照层：同一站用真歌名和随机乱码各搜一次，比音频链接增量，防止把导航里的「下载」二字当能力。</li>
+      <li data-i18n="note3">浏览器层：70 多个站真开真搜，输入「稻香」数命中、下载词与音频锚点。</li>
+      <li data-i18n="note4">收录标准：只收当场能正常打开的站。命令行判死的用真实浏览器复查，仍停在验证页或打不开的直接剔除。</li>
     </ol>
   </section>
 </main>
 
 <footer class="footer">
-  <p class="footer__line">前三类多为第三方解析或资源站，下载内容归版权方；第四类按 CC 条款署名即可商用。</p>
-  <p class="footer__meta">数据生成于 <span class="mono">2026-12-28</span> · 每周复跑一次 · 站挂了就换下一个</p>
+  <p class="footer__line" data-i18n="footerLine">前三类多为第三方解析站或资源站，下载内容归版权方；「可商用」一栏的 CC 授权作品按对应条款署名即可商用。</p>
+  <p class="footer__meta" data-i18n="footerMeta">数据生成于 2026-12-28 · 每周复跑一次 · 站挂了就换下一个</p>
 </footer>
 
-<script>window.NAV_DATA={"totals":{"tested":151,"online":84,"curated":59,"guarded":18},"sites":[{"name":"mp3down.cc","host":"mp3down.cc","url":"https://mp3down.cc","desc":"搜歌名进详情页，播放器加下载按钮，页面上没有一条广告脚本","cat":"直下","state":"online"},{"name":"米兔音乐","host":"qqmp3.vip","url":"https://www.qqmp3.vip","desc":"搜索即出列表，每条挂播放和下载，无需注册","cat":"直下","state":"online"},{"name":"音微网","host":"yinwe.com","url":"https://www.yinwe.com","desc":"结果带 LRC 歌词下载，页面有广告位，介意就开拦截","cat":"直下","state":"online"},{"name":"5nd 音乐网","host":"5nd.com","url":"https://www.5nd.com","desc":"老站，榜单和歌手页都在，部分功能要登录","cat":"直下","state":"online"},{"name":"疯狂音乐搜索","host":"music.myepoch.cn","url":"https://music.myepoch.cn","desc":"多站合一，一个入口打通几个平台","cat":"直下","state":"online"},{"name":"热门音乐","host":"music.rm123.cn","url":"https://music.rm123.cn","desc":"站点小但响应快，搜完一键下载","cat":"直下","state":"online"},{"name":"歌曲海","host":"gequhai.com","url":"https://www.gequhai.com","desc":"搜索框直出结果，MP3 品质","cat":"直下","state":"online"},{"name":"歌曲客","host":"gequke.com","url":"https://www.gequke.com","desc":"结果带歌手分页，一条条列清楚","cat":"直下","state":"online"},{"name":"送歌网","host":"songe.cc","url":"https://www.songe.cc","desc":"外链直链，适合做分享和铃声","cat":"直下","state":"online"},{"name":"i 音乐","host":"i.webos.im","url":"https://i.webos.im","desc":"外壳跳 ios.25pan.com/music，真身一次搜出 120 首","cat":"直下","state":"online"},{"name":"音乐搜索器","host":"flac.music.hi.cn","url":"https://flac.music.hi.cn","desc":"A/B/K 三套接口，下无损要手动切到 K","cat":"直下","state":"online"},{"name":"Flac Downloader","host":"flacdownloader.com","url":"https://flacdownloader.com","desc":"西语界面，FLAC 与 MP3 双档，回车就给下载","cat":"直下","state":"online"},{"name":"多站合一音乐搜索","host":"music.txqq.pro","url":"https://music.txqq.pro","desc":"一页挂 12 个平台入口，网易云到咪咕都在","cat":"直下","state":"online"},{"name":"好听轻音乐","host":"htqyy.com","url":"https://www.htqyy.com","desc":"轻音乐与纯音乐专精，曲单干净","cat":"直下","state":"online"},{"name":"MP3Download.one","host":"mp3download.one","url":"https://mp3download.one","desc":"跳转到歌曲客的搜索页，等于备用入口","cat":"直下","state":"online"},{"name":"无损音乐网","host":"wsyy99.com","url":"https://www.wsyy99.com","desc":"WAV/FLAC/DSD 全有，下载入口挂 VIP","cat":"无损","state":"online"},{"name":"51 无损音乐","host":"51flacmusic.com","url":"https://www.51flacmusic.com","desc":"FLAC/APE/WAV/DSD/DTS 齐全，注册后下载","cat":"无损","state":"online"},{"name":"无损音乐源","host":"gugutm.com","url":"https://www.gugutm.com","desc":"专辑页做得规整，下载按积分算","cat":"无损","state":"online"},{"name":"24bit 无损音乐网","host":"yinyuewusun.com","url":"https://yinyuewusun.com","desc":"主打 24BIT 母带，另有短视频解析入口","cat":"无损","state":"online"},{"name":"无损控","host":"wusunk.com","url":"https://wusunk.com","desc":"四种格式齐全，注册后能下，专辑更新快","cat":"无损","state":"online"},{"name":"音乐磁场（HiFiNi）","host":"hifini.org","url":"https://www.hifini.org","desc":"老牌无损社区，语种分区细，下载要登录","cat":"无损","state":"online"},{"name":"无损音乐磁场","host":"wsyycc.com","url":"https://wsyycc.com","desc":"华语日韩欧美 DJ 分区，可按歌名或歌手搜","cat":"无损","state":"online"},{"name":"麦帆无损音乐网","host":"myfum.com","url":"https://www.myfum.com","desc":"10 万首量级，FLAC 为主，注册下载","cat":"无损","state":"online"},{"name":"Hi-Res 中文网","host":"hires365.com","url":"https://www.hires365.com","desc":"24Bit/DSD 正品高解析，会员制","cat":"无损","state":"online"},{"name":"Hires 音乐网","host":"hirescn.com","url":"https://www.hirescn.com","desc":"24Bit 专区加视频专区，VIP 才能下","cat":"无损","state":"online"},{"name":"爱音乐网","host":"aiyiny.com","url":"https://www.aiyiny.com","desc":"WAV/FLAC/DSD 高速下载，注册后可见链接","cat":"无损","state":"online"},{"name":"捌零无损音乐论坛","host":"80wusun.com","url":"https://80wusun.com","desc":"老论坛，资源靠帖子和附件","cat":"无损","state":"online"},{"name":"享乐音乐论坛","host":"xlebbs.com","url":"https://www.xlebbs.com","desc":"发烧友社区，附件下载要账号和等级","cat":"无损","state":"online"},{"name":"无损音乐·车载","host":"ws.mba","url":"https://www.ws.mba","desc":"车载与 DJ 热歌整包下载","cat":"无损","state":"online"},{"name":"MP3Download.net","host":"mp3download.net","url":"https://mp3download.net","desc":"写着免账号，FLAC 与 MP3 双档","cat":"国际","state":"online"},{"name":"MP3Banana","host":"mp3banana.com","url":"https://mp3banana.com","desc":"界面干净，结果直接给下载按钮","cat":"国际","state":"online"},{"name":"MP3Juice","host":"mp3juice.is","url":"https://mp3juice.is","desc":"老牌聚合下载，靠搜索词拼接口","cat":"国际","state":"online"},{"name":"OkMusi","host":"okmusi.com","url":"https://okmusi.com","desc":"除了下载还带一堆免费音频工具","cat":"国际","state":"online"},{"name":"BigMP3","host":"bigmp3.org","url":"https://bigmp3.org","desc":"轻量无登录，搜到就能下","cat":"国际","state":"online"},{"name":"MP3Nest","host":"mp3nest.com","url":"https://mp3nest.com","desc":"下载之外能把歌词一起抓","cat":"国际","state":"online"},{"name":"Free-MP3-Download.online","host":"free-mp3-download.online","url":"https://www.free-mp3-download.online","desc":"自称 320kbps 与 FLAC 双档","cat":"国际","state":"online"},{"name":"FreeMP3s","host":"freemp3s.org","url":"https://freemp3s.org","desc":"分 Premium 与免费两档，免费档够用","cat":"国际","state":"online"},{"name":"MyGoMP3","host":"en1.mygomp3.com","url":"https://en1.mygomp3.com","desc":"英文站里响应最快的一批","cat":"国际","state":"online"},{"name":"FreeMP3Download","host":"freemp3download.org","url":"https://freemp3download.org","desc":"首页写明 320kbps，支持搜索和上传","cat":"国际","state":"online"},{"name":"cobalt","host":"cobalt.tools","url":"https://cobalt.tools","desc":"开源下载器，Spotify/YouTube/SoundCloud 等一站解析，能选容器和音轨，无广告","cat":"国际","state":"online"},{"name":"YTMP3","host":"ytmp3.la","url":"https://ytmp3.la","desc":"YouTube 链接转 MP3，输入框在首屏，转换后直接下载","cat":"国际","state":"online"},{"name":"SSYouTube","host":"ssyoutube.com","url":"https://ssyoutube.com","desc":"老牌 yt 转 mp3/mp4，粘链接选格式就行","cat":"国际","state":"online"},{"name":"SaveFrom","host":"savefrom.net","url":"https://savefrom.net","desc":"支持站点最多的转换器之一，网页版可用","cat":"国际","state":"online"},{"name":"Loader.to","host":"loader.to","url":"https://loader.to","desc":"整张播放列表批量转，页面有广告位","cat":"国际","state":"online"},{"name":"Jamendo","host":"jamendo.com","url":"https://www.jamendo.com","desc":"独立音乐人曲库，按 CC 授权分档，商用看具体条款","cat":"合法","state":"online"},{"name":"Free Music Archive","host":"freemusicarchive.org","url":"https://freemusicarchive.org","desc":"CC 授权音乐档案馆，按授权类型筛选","cat":"合法","state":"online"},{"name":"Mixkit","host":"mixkit.co","url":"https://mixkit.co/free-stock-music/","desc":"Envato 系的免费音乐与音效，商用许可写得清楚","cat":"合法","state":"online"},{"name":"Bensound","host":"bensound.com","url":"https://www.bensound.com","desc":"老牌免版税库，免费档要署名","cat":"合法","state":"online"},{"name":"Incompetech","host":"incompetech.com","url":"https://incompetech.com/music/royalty-free/music.html","desc":"Kevin MacLeod 的曲库，署名 CC BY 就能用","cat":"合法","state":"online"},{"name":"Freesound","host":"freesound.org","url":"https://freesound.org","desc":"音效与环境声的宝库，按 CC0 / CC BY 分档","cat":"合法","state":"online"},{"name":"2L","host":"2l.no","url":"https://www.2l.no","desc":"挪威唱片厂的 Hi-Res 测试样本，免费下载 FLAC 与 DSD，用来试耳机","cat":"合法","state":"online"},{"name":"Purple Planet","host":"purple-planet.com","url":"https://www.purple-planet.com","desc":"免版税背景音乐，网页内置播放器直接试听下载","cat":"合法","state":"online"},{"name":"Freeplay Music","host":"freeplaymusic.com","url":"https://freeplaymusic.com","desc":"分商用与个人两套授权，曲风偏影视配乐","cat":"合法","state":"online"},{"name":"Audionautix","host":"audionautix.com","url":"https://audionautix.com","desc":"Jason Shaw 的个人曲库，CC BY 4.0，商用署名即可","cat":"合法","state":"online"},{"name":"Internet Archive","host":"archive.org","url":"https://archive.org","desc":"公版录音、现场 bootleg、老唱片数字化，音频区能直接下原始文件","cat":"合法","state":"online"},{"name":"streamrip","host":"streamrip.app","url":"https://streamrip.app","desc":"Qobuz/Tidal/Deezer/SoundCloud 批量抓取，命令行，能出 FLAC","cat":"工具","state":"online"},{"name":"deemix","host":"deemix.org","url":"https://deemix.org","desc":"Deezer 下载器，图形界面，需要账号 token","cat":"工具","state":"online"},{"name":"spotdl","host":"spotdl.com","url":"https://spotdl.com","desc":"拿 Spotify 歌单反查 YouTube 音源，命令行批量下","cat":"工具","state":"online"},{"name":"Nicotine+","host":"nicotine-plus.org","url":"https://nicotine-plus.org","desc":"Soulseek 客户端，整张无损专辑主要靠这里找","cat":"工具","state":"online"},{"name":"lyricradar","host":"lyricradar.com","url":"https://lyricradar.com/","desc":"按一句歌词反查歌名与歌手，找不到歌名时用","cat":"国际","state":"online"},{"name":"Soundimage.org","host":"soundimage.org","url":"https://soundimage.org/","desc":"游戏与影视配乐库，CC 授权，按场景分类","cat":"合法","state":"online"},{"name":"fesliyanstudios","host":"fesliyanstudios.com","url":"https://fesliyanstudios.com/","desc":"免费音效与背景音乐，商用需署名","cat":"合法","state":"online"},{"name":"mp3jam","host":"mp3jam.org","url":"https://mp3jam.org/","desc":"桌面客户端，装好后批量搜歌下载","cat":"国际","state":"online"},{"name":"音乐解锁","host":"unlockmusic.ybyq.wang","url":"https://unlockmusic.ybyq.wang/","desc":"在线解密 NCM/QMC 加密音乐，把客户端缓存还原成 MP3","cat":"直下","state":"online"},{"name":"YouTube Converter","host":"notube.cc","url":"https://notube.cc/","desc":"YouTube 转 MP4/MP3，支持高清画质","cat":"国际","state":"online"},{"name":"MP3Juices.net","host":"mp3-juices.net","url":"https://mp3-juices.net/","desc":"按关键词跨站搜音频，结果直接给 MP3","cat":"国际","state":"online"},{"name":"Dirpy","host":"dirpy.com","url":"https://dirpy.com/","desc":"YouTube 转 MP3，也能录制网页视频","cat":"国际","state":"online"},{"name":"free-stock-music","host":"free-stock-music.com","url":"https://free-stock-music.com/","desc":"免版税音乐站，按风格与情绪分类","cat":"合法","state":"online"},{"name":"Online Video Converter","host":"onlinevideoconverter.pro","url":"https://onlinevideoconverter.pro/","desc":"老牌在线转换，粘链接转 MP3","cat":"国际","state":"online"},{"name":"X2Download","host":"x2download.app","url":"https://x2download.app/","desc":"YouTube 与 Facebook 视频转音频","cat":"国际","state":"online"},{"name":"MyFreeMP3","host":"myfreemp3.com.cn","url":"https://myfreemp3.com.cn/","desc":"网易云歌单解析下载，支持无损格式","cat":"直下","state":"online"},{"name":"YT5s","host":"yt5s.io","url":"https://yt5s.io/","desc":"YouTube 下载器，支持 1080p 与纯音频","cat":"国际","state":"online"},{"name":"MP3 Downloader","host":"b2.freemp3cloud.com","url":"https://b2.freemp3cloud.com/","desc":"FreeMP3Cloud 备用节点，关键词搜歌","cat":"国际","state":"online"},{"name":"把你的歌单带走","host":"playlistout.lengxiqwq.com","url":"https://playlistout.lengxiqwq.com/","desc":"网易云与 QQ 歌单导出成文本或 JSON","cat":"直下","state":"online"},{"name":"hooksounds","host":"hooksounds.com","url":"https://hooksounds.com/","desc":"免版税音乐库，免费档够日常使用","cat":"合法","state":"online"},{"name":"Flvto","host":"flvto.world","url":"https://flvto.world/","desc":"粘链接转 MP3 的老牌站，支持多平台","cat":"国际","state":"online"},{"name":"YTMP3.cc","host":"ytmp3.cc","url":"https://ytmp3.cc/","desc":"粘链接直接转 MP3，界面极简","cat":"国际","state":"online"},{"name":"GoMusic","host":"music.unmeta.cn","url":"https://music.unmeta.cn/","desc":"网易云歌单导出与跨平台迁移","cat":"直下","state":"online"},{"name":"ccMixter","host":"ccmixter.org","url":"https://ccmixter.org/","desc":"CC 授权的混音与采样社区，可商用","cat":"合法","state":"online"},{"name":"looperman","host":"looperman.com","url":"https://looperman.com/","desc":"免费 loop 与采样库，做 beat 用","cat":"合法","state":"online"},{"name":"Free Sound Clips","host":"soundbible.com","url":"https://soundbible.com/","desc":"免费音效片段，按 CC 授权分档","cat":"合法","state":"online"},{"name":"免费音乐下载","host":"1mp3.top","url":"https://1mp3.top/","desc":"中文搜歌直下 MP3，界面极简","cat":"直下","state":"online"},{"name":"allflac","host":"allflac.com","url":"https://allflac.com/","desc":"全球 FLAC 归档，注册后下载整张专辑","cat":"无损","state":"online"},{"name":"Free MP3 Downloader","host":"freemp3.media","url":"https://freemp3.media/","desc":"关键词搜歌，结果直接给 MP3 文件","cat":"国际","state":"online"}]};</script>
+<script>window.NAV_DATA={"generated":"2026-12-28","totals":{"tested":151,"online":84,"curated":59,"guarded":18},"ui":{"zh-CN":{"name":"简体中文","eyebrow":"独立实测 · 2026-12-28 复核","h1a":"免费音乐","h1b":"下载站地图","lede":"150+ 个站点逐条跑过 HTTP、搜索接口与真实浏览器实点，只留下当场能正常打开的。按能不能直接下、要不要注册、能否商用分成五类。","statTested":"候选实测","statOnline":"收录可用","statCurated":"精选条目","statCats":"用途分类","tickDirect":"直下","tickLossless":"无损","tickGlobal":"国际转码","tickLicensed":"可商用","tickTools":"工具","tickNote":"84 个站全部当场验证可打开","search":"搜站名、域名或用途，比如「无损」「flac」","chipAll":"全部","chipDirect":"直接下","chipLossless":"无损","chipGlobal":"国际转码","chipLicensed":"可商用","chipTools":"工具","empty":"没有匹配的站点。换个词，或点「全部」。","online":"在线","open":"打开","noteTitle":"怎么测的","note1":"HTTP 层：151 个域名逐个请求，记状态码、标题、广告联盟脚本命中与音频链接数。","note2":"对照层：同一站用真歌名和随机乱码各搜一次，比音频链接增量，防止把导航里的「下载」二字当能力。","note3":"浏览器层：70 多个站真开真搜，输入「稻香」数命中、下载词与音频锚点。","note4":"收录标准：只收当场能正常打开的站。命令行判死的用真实浏览器复查，仍停在验证页或打不开的直接剔除。","footerLine":"前三类多为第三方解析站或资源站，下载内容归版权方；「可商用」一栏的 CC 授权作品按对应条款署名即可商用。","footerMeta":"数据生成于 2026-12-28 · 每周复跑一次 · 站挂了就换下一个","github":"我的 GitHub","lang":"语言","tpl":{"direct":"搜歌名直接下载","converter":"粘链接转成音频","licensed":"免版税，可商用","selfHost":"命令行 / 客户端工具","lossless":"有无损格式","account":"需注册","noAccount":"无需注册","ads":"有广告位"}},"zh-TW":{"name":"繁體中文","eyebrow":"獨立實測 · 2026-12-28 複核","h1a":"免費音樂","h1b":"下載站地圖","lede":"150+ 個站點逐條跑過 HTTP、搜尋介面與真實瀏覽器實點，只留下當場能正常開啟的。按能不能直接下、要不要註冊、能否商用分成五類。","statTested":"候選實測","statOnline":"收錄可用","statCurated":"精選條目","statCats":"用途分類","tickDirect":"直下","tickLossless":"無損","tickGlobal":"國際轉碼","tickLicensed":"可商用","tickTools":"工具","tickNote":"84 個站全部當場驗證可開啟","search":"搜站名、網域或用途，例如「無損」「flac」","chipAll":"全部","chipDirect":"直接下","chipLossless":"無損","chipGlobal":"國際轉碼","chipLicensed":"可商用","chipTools":"工具","empty":"沒有符合的站點。換個詞，或點「全部」。","online":"在線","open":"開啟","noteTitle":"怎麼測的","note1":"HTTP 層：151 個網域逐個請求，記錄狀態碼、標題、廣告聯盟腳本命中與音訊連結數。","note2":"對照層：同一站用真歌名和隨機亂碼各搜一次，比音訊連結增量，避免把導覽裡的「下載」二字當能力。","note3":"瀏覽器層：70 多個站真開真搜，輸入「稻香」數命中、下載詞與音訊錨點。","note4":"收錄標準：只收當場能正常開啟的站。命令列判死的用真實瀏覽器複查，仍停在驗證頁或打不開的直接剔除。","footerLine":"前三類多為第三方解析站或資源站，下載內容歸版權方；「可商用」一欄的 CC 授權作品按對應條款署名即可商用。","footerMeta":"資料生成於 2026-12-28 · 每週複跑一次 · 站掛了就換下一個","github":"我的 GitHub","lang":"語言","tpl":{"direct":"搜歌名直接下載","converter":"貼連結轉成音訊","licensed":"免版稅，可商用","selfHost":"命令列 / 客戶端工具","lossless":"有無損格式","account":"需註冊","noAccount":"無需註冊","ads":"有廣告位"}},"en":{"name":"English","eyebrow":"Independently tested · rechecked 2026-12-28","h1a":"Free music","h1b":"download map","lede":"150+ sites were probed one by one over HTTP, their search endpoints, and a real browser. Only the ones that actually opened were kept, split into five groups by how they work.","statTested":"tested","statOnline":"listed","statCurated":"hand-picked","statCats":"categories","tickDirect":"direct","tickLossless":"lossless","tickGlobal":"converters","tickLicensed":"licensed","tickTools":"tools","tickNote":"all 84 opened on the spot","search":"Search by name, domain or purpose — try “flac” or “lossless”","chipAll":"All","chipDirect":"Direct","chipLossless":"Lossless","chipGlobal":"Converters","chipLicensed":"Licensed","chipTools":"Tools","empty":"Nothing matched. Try another word, or hit All.","online":"online","open":"Open","noteTitle":"How it was tested","note1":"HTTP layer: 151 domains requested one by one, logging status, title, ad-network script hits and audio links.","note2":"Control layer: each site was searched twice — real song title vs. random string — and the audio-link delta compared, so nav labels like “download” don't count as capability.","note3":"Browser layer: 70+ sites opened and searched for real; hit counts, download words and audio anchors tallied.","note4":"Listing rule: only sites that opened cleanly were kept. Anything dead from the command line got a second look in a real browser; still blocked or broken meant removal.","footerLine":"The first three groups are third-party parsers or archives — downloaded content belongs to its rights holders. CC-licensed tracks in the Licensed group can be used commercially with attribution.","footerMeta":"Data generated 2026-12-28 · re-run weekly · if a site dies, move on","github":"My GitHub","lang":"Language","tpl":{"direct":"Search a track and download","converter":"Paste a link, get audio","licensed":"Royalty-free, commercial use","selfHost":"CLI or desktop tool","lossless":"FLAC available","account":"Sign-up needed","noAccount":"No account needed","ads":"Has ad slots"}},"vi":{"name":"Tiếng Việt","eyebrow":"Tự kiểm chứng · rà lại 2026-12-28","h1a":"Bản đồ trang","h1b":"tải nhạc miễn phí","lede":"Hơn 150 trang đã được thử từng cái qua HTTP, giao diện tìm kiếm và trình duyệt thật. Chỉ giữ lại những trang mở được ngay, chia thành năm nhóm theo cách dùng.","statTested":"đã thử","statOnline":"đang có","statCurated":"tuyển chọn","statCats":"nhóm","tickDirect":"tải trực tiếp","tickLossless":"lossless","tickGlobal":"chuyển đổi","tickLicensed":"bản quyền mở","tickTools":"công cụ","tickNote":"cả 84 trang đều mở được ngay","search":"Tìm theo tên, tên miền hoặc mục đích — thử “flac” hay “lossless”","chipAll":"Tất cả","chipDirect":"Tải trực tiếp","chipLossless":"Lossless","chipGlobal":"Chuyển đổi","chipLicensed":"Bản quyền mở","chipTools":"Công cụ","empty":"Không có trang nào khớp. Thử từ khác, hoặc bấm Tất cả.","online":"hoạt động","open":"Mở","noteTitle":"Đã kiểm tra thế nào","note1":"Tầng HTTP: gửi yêu cầu tới 151 tên miền, ghi mã trạng thái, tiêu đề, dấu vết script quảng cáo và số liên kết âm thanh.","note2":"Tầng đối chứng: mỗi trang tìm hai lần — tên bài thật và chuỗi ngẫu nhiên — rồi so chênh lệch liên kết âm thanh, để chữ “download” trên menu không bị tính là năng lực.","note3":"Tầng trình duyệt: hơn 70 trang mở và tìm thật, đếm số lần khớp, từ tải xuống và liên kết âm thanh.","note4":"Tiêu chí: chỉ giữ trang mở được ngay. Trang bị đánh chết từ dòng lệnh sẽ được thử lại bằng trình duyệt thật; vẫn chặn thì loại.","footerLine":"Ba nhóm đầu phần lớn là trang phân tích hoặc kho tài nguyên của bên thứ ba — nội dung tải về thuộc chủ bản quyền. Nhạc CC trong nhóm Bản quyền mở dùng thương mại được nếu ghi nguồn.","footerMeta":"Dữ liệu tạo 2026-12-28 · chạy lại hằng tuần · trang chết thì đổi trang khác","github":"GitHub của tôi","lang":"Ngôn ngữ","tpl":{"direct":"Tìm bài và tải trực tiếp","converter":"Dán liên kết, nhận âm thanh","licensed":"Miễn phí bản quyền, dùng thương mại","selfHost":"Công cụ dòng lệnh hoặc desktop","lossless":"Có định dạng lossless","account":"Cần đăng ký","noAccount":"Không cần tài khoản","ads":"Có chỗ quảng cáo"}},"ko":{"name":"한국어","eyebrow":"직접 검증 · 2026-12-28 재확인","h1a":"무료 음악","h1b":"다운로드 지도","lede":"150개 이상의 사이트를 HTTP, 검색 인터페이스, 실제 브라우저로 하나씩 확인했습니다. 그 자리에서 열린 곳만 남기고 쓰는 방식에 따라 다섯 갈래로 나눴습니다.","statTested":"검증","statOnline":"수록","statCurated":"엄선","statCats":"분류","tickDirect":"직접 다운로드","tickLossless":"무손실","tickGlobal":"변환","tickLicensed":"라이선스","tickTools":"도구","tickNote":"84개 모두 그 자리에서 열림","search":"이름, 도메인, 용도로 검색 — “flac”, “무손실” 시도","chipAll":"전체","chipDirect":"직접 다운로드","chipLossless":"무손실","chipGlobal":"변환","chipLicensed":"라이선스","chipTools":"도구","empty":"일치하는 사이트가 없습니다. 다른 단어를 넣거나 전체를 누르세요.","online":"정상","open":"열기","noteTitle":"어떻게 검증했나","note1":"HTTP 계층: 151개 도메인에 하나씩 요청해 상태 코드, 제목, 광고 스크립트 흔적, 오디오 링크 수를 기록했습니다.","note2":"대조 계층: 같은 사이트를 실제 곡명과 무작위 문자열로 각각 검색해 오디오 링크 증가분을 비교했습니다. 메뉴의 “다운로드” 글자를 기능으로 세지 않기 위해서입니다.","note3":"브라우저 계층: 70개 넘는 사이트를 실제로 열어 검색하고 일치 수, 다운로드 단어, 오디오 링크를 세었습니다.","note4":"수록 기준: 그 자리에서 정상적으로 열린 곳만 남겼습니다. 명령줄에서 죽은 곳은 실제 브라우저로 다시 확인했고, 여전히 막히면 제외했습니다.","footerLine":"앞의 세 갈래는 대부분 제3자 파서나 자료 사이트이며 내려받은 콘텐츠의 권리는 권리자에게 있습니다. 라이선스 갈래의 CC 음원은 출처를 밝히면 상업적 사용이 가능합니다.","footerMeta":"데이터 생성 2026-12-28 · 매주 재검증 · 죽은 사이트는 다음 것으로","github":"내 GitHub","lang":"언어","tpl":{"direct":"곡명으로 검색해 바로 다운로드","converter":"링크를 붙여 오디오로 변환","licensed":"로열티 프리, 상업적 사용 가능","selfHost":"명령줄 또는 데스크톱 도구","lossless":"무손실 지원","account":"가입 필요","noAccount":"가입 불필요","ads":"광고 자리 있음"}},"ja":{"name":"日本語","eyebrow":"独自検証 · 2026-12-28 再確認","h1a":"無料音楽","h1b":"ダウンロード地図","lede":"150 以上のサイトを HTTP、検索インターフェース、実際のブラウザで 1 件ずつ確認しました。その場で開けたものだけを残し、使い方で 5 分類しています。","statTested":"検証","statOnline":"収録","statCurated":"厳選","statCats":"分類","tickDirect":"直接 DL","tickLossless":"ロスレス","tickGlobal":"変換","tickLicensed":"ライセンス","tickTools":"ツール","tickNote":"84 件すべてその場で開けました","search":"名前・ドメイン・用途で検索 — 「flac」「ロスレス」など","chipAll":"すべて","chipDirect":"直接 DL","chipLossless":"ロスレス","chipGlobal":"変換","chipLicensed":"ライセンス","chipTools":"ツール","empty":"一致するサイトがありません。別の語を入れるか「すべて」を押してください。","online":"稼働中","open":"開く","noteTitle":"検証の方法","note1":"HTTP 層：151 ドメインへ 1 件ずつリクエストし、ステータス、タイトル、広告スクリプトの痕跡、音声リンク数を記録。","note2":"対照層：同じサイトを実在の曲名とランダム文字列で検索し、音声リンクの増分を比較。メニューの「ダウンロード」という文字を機能と数えないためです。","note3":"ブラウザ層：70 以上を実際に開いて検索し、一致数、ダウンロード語、音声リンクを集計。","note4":"収録基準：その場で正常に開いたものだけ。コマンドラインで落ちたものは実ブラウザで再確認し、それでも遮断されるなら除外。","footerLine":"最初の 3 分類は主に第三者の解析サイトや資料サイトで、取得した内容の権利は権利者に帰属します。ライセンス分類の CC 音源はクレジット表記で商用利用できます。","footerMeta":"データ生成 2026-12-28 · 週次で再検証 · 落ちたら次へ","github":"My GitHub","lang":"言語","tpl":{"direct":"曲名で検索して直接ダウンロード","converter":"リンクを貼って音声に変換","licensed":"ロイヤリティフリー、商用可","selfHost":"コマンドライン / デスクトップ","lossless":"ロスレス対応","account":"登録が必要","noAccount":"登録不要","ads":"広告枠あり"}}},"sites":[{"name":"mp3down.cc","host":"mp3down.cc","url":"https://mp3down.cc","desc":"搜歌名进详情页，播放器加下载按钮，页面上没有一条广告脚本","descTw":"搜歌名進詳情頁，播放器加下載按鈕，頁面上沒有一條廣告腳本","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"米兔音乐","host":"qqmp3.vip","url":"https://www.qqmp3.vip","desc":"搜索即出列表，每条挂播放和下载，无需注册","descTw":"搜索即出列表，每條掛播放和下載，無需注冊","descI18n":{"en":"Search a track and download · No account needed","vi":"Tìm bài và tải trực tiếp · Không cần tài khoản","ko":"곡명으로 검색해 바로 다운로드 · 가입 불필요","ja":"曲名で検索して直接ダウンロード · 登録不要"},"cat":"直下","state":"online"},{"name":"音微网","host":"yinwe.com","url":"https://www.yinwe.com","desc":"结果带 LRC 歌词下载，页面有广告位，介意就开拦截","descTw":"結果帶 LRC 歌詞下載，頁面有廣告位，介意就開攔截","descI18n":{"en":"Search a track and download · Has ad slots","vi":"Tìm bài và tải trực tiếp · Có chỗ quảng cáo","ko":"곡명으로 검색해 바로 다운로드 · 광고 자리 있음","ja":"曲名で検索して直接ダウンロード · 広告枠あり"},"cat":"直下","state":"online"},{"name":"5nd 音乐网","host":"5nd.com","url":"https://www.5nd.com","desc":"老站，榜单和歌手页都在，部分功能要登录","descTw":"老站，榜單和歌手頁都在，部分功能要登錄","descI18n":{"en":"Search a track and download · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 가입 필요","ja":"曲名で検索して直接ダウンロード · 登録が必要"},"cat":"直下","state":"online"},{"name":"疯狂音乐搜索","host":"music.myepoch.cn","url":"https://music.myepoch.cn","desc":"多站合一，一个入口打通几个平台","descTw":"多站合一，一個入口打通幾個平臺","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"热门音乐","host":"music.rm123.cn","url":"https://music.rm123.cn","desc":"站点小但响应快，搜完一键下载","descTw":"站點小但響應快，搜完一鍵下載","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"歌曲海","host":"gequhai.com","url":"https://www.gequhai.com","desc":"搜索框直出结果，MP3 品质","descTw":"搜索框直出結果，MP3 品質","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"歌曲客","host":"gequke.com","url":"https://www.gequke.com","desc":"结果带歌手分页，一条条列清楚","descTw":"結果帶歌手分頁，一條條列清楚","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"送歌网","host":"songe.cc","url":"https://www.songe.cc","desc":"外链直链，适合做分享和铃声","descTw":"外鏈直鏈，適合做分享和鈴聲","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"i 音乐","host":"i.webos.im","url":"https://i.webos.im","desc":"外壳跳 ios.25pan.com/music，真身一次搜出 120 首","descTw":"外殼跳 ios.25pan.com/music，真身一次搜出 120 首","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"音乐搜索器","host":"flac.music.hi.cn","url":"https://flac.music.hi.cn","desc":"A/B/K 三套接口，下无损要手动切到 K","descTw":"A/B/K 三套接口，下無損要手動切到 K","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"直下","state":"online"},{"name":"Flac Downloader","host":"flacdownloader.com","url":"https://flacdownloader.com","desc":"西语界面，FLAC 与 MP3 双档，回车就给下载","descTw":"西語界面，FLAC 與 MP3 雙檔，回車就給下載","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"直下","state":"online"},{"name":"多站合一音乐搜索","host":"music.txqq.pro","url":"https://music.txqq.pro","desc":"一页挂 12 个平台入口，网易云到咪咕都在","descTw":"一頁掛 12 個平臺入口，網易雲到咪咕都在","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"好听轻音乐","host":"htqyy.com","url":"https://www.htqyy.com","desc":"轻音乐与纯音乐专精，曲单干净","descTw":"輕音樂與純音樂專精，曲單幹淨","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"MP3Download.one","host":"mp3download.one","url":"https://mp3download.one","desc":"跳转到歌曲客的搜索页，等于备用入口","descTw":"跳轉到歌曲客的搜索頁，等于備用入口","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"无损音乐网","host":"wsyy99.com","url":"https://www.wsyy99.com","desc":"WAV/FLAC/DSD 全有，下载入口挂 VIP","descTw":"WAV/FLAC/DSD 全有，下載入口掛 VIP","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"51 无损音乐","host":"51flacmusic.com","url":"https://www.51flacmusic.com","desc":"FLAC/APE/WAV/DSD/DTS 齐全，注册后下载","descTw":"FLAC/APE/WAV/DSD/DTS 齊全，注冊後下載","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"无损音乐源","host":"gugutm.com","url":"https://www.gugutm.com","desc":"专辑页做得规整，下载按积分算","descTw":"專輯頁做得規整，下載按積分算","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"24bit 无损音乐网","host":"yinyuewusun.com","url":"https://yinyuewusun.com","desc":"主打 24BIT 母带，另有短视频解析入口","descTw":"主打 24BIT 母帶，另有短視頻解析入口","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"无损","state":"online"},{"name":"无损控","host":"wusunk.com","url":"https://wusunk.com","desc":"四种格式齐全，注册后能下，专辑更新快","descTw":"四種格式齊全，注冊後能下，專輯更新快","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"音乐磁场（HiFiNi）","host":"hifini.org","url":"https://www.hifini.org","desc":"老牌无损社区，语种分区细，下载要登录","descTw":"老牌無損社區，語種分區細，下載要登錄","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"无损音乐磁场","host":"wsyycc.com","url":"https://wsyycc.com","desc":"华语日韩欧美 DJ 分区，可按歌名或歌手搜","descTw":"華語日韓歐美 DJ 分區，可按歌名或歌手搜","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"无损","state":"online"},{"name":"麦帆无损音乐网","host":"myfum.com","url":"https://www.myfum.com","desc":"10 万首量级，FLAC 为主，注册下载","descTw":"10 万首量級，FLAC 为主，注冊下載","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"Hi-Res 中文网","host":"hires365.com","url":"https://www.hires365.com","desc":"24Bit/DSD 正品高解析，会员制","descTw":"24Bit/DSD 正品高解析，會員制","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"Hires 音乐网","host":"hirescn.com","url":"https://www.hirescn.com","desc":"24Bit 专区加视频专区，VIP 才能下","descTw":"24Bit 專區加視頻專區，VIP 才能下","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"爱音乐网","host":"aiyiny.com","url":"https://www.aiyiny.com","desc":"WAV/FLAC/DSD 高速下载，注册后可见链接","descTw":"WAV/FLAC/DSD 高速下載，注冊後可見鏈接","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"捌零无损音乐论坛","host":"80wusun.com","url":"https://80wusun.com","desc":"老论坛，资源靠帖子和附件","descTw":"老論壇，資源靠帖子和附件","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"无损","state":"online"},{"name":"享乐音乐论坛","host":"xlebbs.com","url":"https://www.xlebbs.com","desc":"发烧友社区，附件下载要账号和等级","descTw":"發燒友社區，附件下載要賬號和等級","descI18n":{"en":"Search a track and download · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 가입 필요","ja":"曲名で検索して直接ダウンロード · 登録が必要"},"cat":"无损","state":"online"},{"name":"无损音乐·车载","host":"ws.mba","url":"https://www.ws.mba","desc":"车载与 DJ 热歌整包下载","descTw":"車載與 DJ 熱歌整包下載","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"无损","state":"online"},{"name":"MP3Download.net","host":"mp3download.net","url":"https://mp3download.net","desc":"写着免账号，FLAC 与 MP3 双档","descTw":"寫著免賬號，FLAC 與 MP3 雙檔","descI18n":{"en":"Search a track and download · FLAC available · No account needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Không cần tài khoản","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 불필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録不要"},"cat":"国际","state":"online"},{"name":"MP3Banana","host":"mp3banana.com","url":"https://mp3banana.com","desc":"界面干净，结果直接给下载按钮","descTw":"界面幹淨，結果直接給下載按鈕","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"MP3Juice","host":"mp3juice.is","url":"https://mp3juice.is","desc":"老牌聚合下载，靠搜索词拼接口","descTw":"老牌聚合下載，靠搜索詞拼接口","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"OkMusi","host":"okmusi.com","url":"https://okmusi.com","desc":"除了下载还带一堆免费音频工具","descTw":"除了下載還帶一堆免費音頻工具","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"BigMP3","host":"bigmp3.org","url":"https://bigmp3.org","desc":"轻量无登录，搜到就能下","descTw":"輕量無登錄，搜到就能下","descI18n":{"en":"Search a track and download · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 가입 필요","ja":"曲名で検索して直接ダウンロード · 登録が必要"},"cat":"国际","state":"online"},{"name":"MP3Nest","host":"mp3nest.com","url":"https://mp3nest.com","desc":"下载之外能把歌词一起抓","descTw":"下載之外能把歌詞一起抓","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"Free-MP3-Download.online","host":"free-mp3-download.online","url":"https://www.free-mp3-download.online","desc":"自称 320kbps 与 FLAC 双档","descTw":"自稱 320kbps 與 FLAC 雙檔","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"国际","state":"online"},{"name":"FreeMP3s","host":"freemp3s.org","url":"https://freemp3s.org","desc":"分 Premium 与免费两档，免费档够用","descTw":"分 Premium 與免費两檔，免費檔夠用","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"MyGoMP3","host":"en1.mygomp3.com","url":"https://en1.mygomp3.com","desc":"英文站里响应最快的一批","descTw":"英文站裡響應最快的一批","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"FreeMP3Download","host":"freemp3download.org","url":"https://freemp3download.org","desc":"首页写明 320kbps，支持搜索和上传","descTw":"首頁寫明 320kbps，支持搜索和上傳","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"cobalt","host":"cobalt.tools","url":"https://cobalt.tools","desc":"开源下载器，Spotify/YouTube/SoundCloud 等一站解析，能选容器和音轨，无广告","descTw":"開源下載器，Spotify/YouTube/SoundCloud 等一站解析，能選容器和音軌，無廣告","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"YTMP3","host":"ytmp3.la","url":"https://ytmp3.la","desc":"YouTube 链接转 MP3，输入框在首屏，转换后直接下载","descTw":"YouTube 鏈接轉 MP3，輸入框在首屏，轉換後直接下載","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"SSYouTube","host":"ssyoutube.com","url":"https://ssyoutube.com","desc":"老牌 yt 转 mp3/mp4，粘链接选格式就行","descTw":"老牌 yt 轉 mp3/mp4，粘鏈接選格式就行","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"SaveFrom","host":"savefrom.net","url":"https://savefrom.net","desc":"支持站点最多的转换器之一，网页版可用","descTw":"支持站點最多的轉換器之一，網頁版可用","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"Loader.to","host":"loader.to","url":"https://loader.to","desc":"整张播放列表批量转，页面有广告位","descTw":"整張播放列表批量轉，頁面有廣告位","descI18n":{"en":"Search a track and download · Has ad slots","vi":"Tìm bài và tải trực tiếp · Có chỗ quảng cáo","ko":"곡명으로 검색해 바로 다운로드 · 광고 자리 있음","ja":"曲名で検索して直接ダウンロード · 広告枠あり"},"cat":"国际","state":"online"},{"name":"Jamendo","host":"jamendo.com","url":"https://www.jamendo.com","desc":"独立音乐人曲库，按 CC 授权分档，商用看具体条款","descTw":"獨立音樂人曲庫，按 CC 授權分檔，商用看具體條款","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Free Music Archive","host":"freemusicarchive.org","url":"https://freemusicarchive.org","desc":"CC 授权音乐档案馆，按授权类型筛选","descTw":"CC 授權音樂檔案館，按授權類型篩選","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Mixkit","host":"mixkit.co","url":"https://mixkit.co/free-stock-music/","desc":"Envato 系的免费音乐与音效，商用许可写得清楚","descTw":"Envato 系的免費音樂與音效，商用許可寫得清楚","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"合法","state":"online"},{"name":"Bensound","host":"bensound.com","url":"https://www.bensound.com","desc":"老牌免版税库，免费档要署名","descTw":"老牌免版稅庫，免費檔要署名","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Incompetech","host":"incompetech.com","url":"https://incompetech.com/music/royalty-free/music.html","desc":"Kevin MacLeod 的曲库，署名 CC BY 就能用","descTw":"Kevin MacLeod 的曲庫，署名 CC BY 就能用","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Freesound","host":"freesound.org","url":"https://freesound.org","desc":"音效与环境声的宝库，按 CC0 / CC BY 分档","descTw":"音效與環境聲的寶庫，按 CC0 / CC BY 分檔","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"2L","host":"2l.no","url":"https://www.2l.no","desc":"挪威唱片厂的 Hi-Res 测试样本，免费下载 FLAC 与 DSD，用来试耳机","descTw":"挪威唱片廠的 Hi-Res 測試樣本，免費下載 FLAC 與 DSD，用來試耳機","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"合法","state":"online"},{"name":"Purple Planet","host":"purple-planet.com","url":"https://www.purple-planet.com","desc":"免版税背景音乐，网页内置播放器直接试听下载","descTw":"免版稅背景音樂，網頁内置播放器直接試聽下載","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Freeplay Music","host":"freeplaymusic.com","url":"https://freeplaymusic.com","desc":"分商用与个人两套授权，曲风偏影视配乐","descTw":"分商用與個人两套授權，曲風偏影視配樂","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Audionautix","host":"audionautix.com","url":"https://audionautix.com","desc":"Jason Shaw 的个人曲库，CC BY 4.0，商用署名即可","descTw":"Jason Shaw 的個人曲庫，CC BY 4.0，商用署名即可","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Internet Archive","host":"archive.org","url":"https://archive.org","desc":"公版录音、现场 bootleg、老唱片数字化，音频区能直接下原始文件","descTw":"公版錄音、現場 bootleg、老唱片數字化，音頻區能直接下原始文件","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"streamrip","host":"streamrip.app","url":"https://streamrip.app","desc":"Qobuz/Tidal/Deezer/SoundCloud 批量抓取，命令行，能出 FLAC","descTw":"Qobuz/Tidal/Deezer/SoundCloud 批量抓取，命令行，能出 FLAC","descI18n":{"en":"CLI or desktop tool · FLAC available","vi":"Công cụ dòng lệnh hoặc desktop · Có định dạng lossless","ko":"명령줄 또는 데스크톱 도구 · 무손실 지원","ja":"コマンドライン / デスクトップ · ロスレス対応"},"cat":"工具","state":"online"},{"name":"deemix","host":"deemix.org","url":"https://deemix.org","desc":"Deezer 下载器，图形界面，需要账号 token","descTw":"Deezer 下載器，圖形界面，需要賬號 token","descI18n":{"en":"Search a track and download · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 가입 필요","ja":"曲名で検索して直接ダウンロード · 登録が必要"},"cat":"工具","state":"online"},{"name":"spotdl","host":"spotdl.com","url":"https://spotdl.com","desc":"拿 Spotify 歌单反查 YouTube 音源，命令行批量下","descTw":"拿 Spotify 歌單反查 YouTube 音源，命令行批量下","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"工具","state":"online"},{"name":"Nicotine+","host":"nicotine-plus.org","url":"https://nicotine-plus.org","desc":"Soulseek 客户端，整张无损专辑主要靠这里找","descTw":"Soulseek 客户端，整張無損專輯主要靠這裡找","descI18n":{"en":"CLI or desktop tool · FLAC available","vi":"Công cụ dòng lệnh hoặc desktop · Có định dạng lossless","ko":"명령줄 또는 데스크톱 도구 · 무손실 지원","ja":"コマンドライン / デスクトップ · ロスレス対応"},"cat":"工具","state":"online"},{"name":"lyricradar","host":"lyricradar.com","url":"https://lyricradar.com/","desc":"按一句歌词反查歌名与歌手，找不到歌名时用","descTw":"按一句歌詞反查歌名與歌手，找不到歌名時用","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"Soundimage.org","host":"soundimage.org","url":"https://soundimage.org/","desc":"游戏与影视配乐库，CC 授权，按场景分类","descTw":"游戲與影視配樂庫，CC 授權，按場景分類","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"fesliyanstudios","host":"fesliyanstudios.com","url":"https://fesliyanstudios.com/","desc":"免费音效与背景音乐，商用需署名","descTw":"免費音效與背景音樂，商用需署名","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"合法","state":"online"},{"name":"mp3jam","host":"mp3jam.org","url":"https://mp3jam.org/","desc":"桌面客户端，装好后批量搜歌下载","descTw":"桌面客户端，裝好後批量搜歌下載","descI18n":{"en":"CLI or desktop tool","vi":"Công cụ dòng lệnh hoặc desktop","ko":"명령줄 또는 데스크톱 도구","ja":"コマンドライン / デスクトップ"},"cat":"国际","state":"online"},{"name":"音乐解锁","host":"unlockmusic.ybyq.wang","url":"https://unlockmusic.ybyq.wang/","desc":"在线解密 NCM/QMC 加密音乐，把客户端缓存还原成 MP3","descTw":"在線解密 NCM/QMC 加密音樂，把客户端緩存還原成 MP3","descI18n":{"en":"CLI or desktop tool","vi":"Công cụ dòng lệnh hoặc desktop","ko":"명령줄 또는 데스크톱 도구","ja":"コマンドライン / デスクトップ"},"cat":"直下","state":"online"},{"name":"YouTube Converter","host":"notube.cc","url":"https://notube.cc/","desc":"YouTube 转 MP4/MP3，支持高清画质","descTw":"YouTube 轉 MP4/MP3，支持高清畫質","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"MP3Juices.net","host":"mp3-juices.net","url":"https://mp3-juices.net/","desc":"按关键词跨站搜音频，结果直接给 MP3","descTw":"按關鍵詞跨站搜音頻，結果直接給 MP3","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"Dirpy","host":"dirpy.com","url":"https://dirpy.com/","desc":"YouTube 转 MP3，也能录制网页视频","descTw":"YouTube 轉 MP3，也能錄制網頁視頻","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"free-stock-music","host":"free-stock-music.com","url":"https://free-stock-music.com/","desc":"免版税音乐站，按风格与情绪分类","descTw":"免版稅音樂站，按風格與情緒分類","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Online Video Converter","host":"onlinevideoconverter.pro","url":"https://onlinevideoconverter.pro/","desc":"老牌在线转换，粘链接转 MP3","descTw":"老牌在線轉換，粘鏈接轉 MP3","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"X2Download","host":"x2download.app","url":"https://x2download.app/","desc":"YouTube 与 Facebook 视频转音频","descTw":"YouTube 與 Facebook 視頻轉音頻","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"MyFreeMP3","host":"myfreemp3.com.cn","url":"https://myfreemp3.com.cn/","desc":"网易云歌单解析下载，支持无损格式","descTw":"網易雲歌單解析下載，支持無損格式","descI18n":{"en":"Search a track and download · FLAC available","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원","ja":"曲名で検索して直接ダウンロード · ロスレス対応"},"cat":"直下","state":"online"},{"name":"YT5s","host":"yt5s.io","url":"https://yt5s.io/","desc":"YouTube 下载器，支持 1080p 与纯音频","descTw":"YouTube 下載器，支持 1080p 與純音頻","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"MP3 Downloader","host":"b2.freemp3cloud.com","url":"https://b2.freemp3cloud.com/","desc":"FreeMP3Cloud 备用节点，关键词搜歌","descTw":"FreeMP3Cloud 備用節點，關鍵詞搜歌","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"},{"name":"把你的歌单带走","host":"playlistout.lengxiqwq.com","url":"https://playlistout.lengxiqwq.com/","desc":"网易云与 QQ 歌单导出成文本或 JSON","descTw":"網易雲與 QQ 歌單導出成文本或 JSON","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"hooksounds","host":"hooksounds.com","url":"https://hooksounds.com/","desc":"免版税音乐库，免费档够日常使用","descTw":"免版稅音樂庫，免費檔夠日常使用","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"Flvto","host":"flvto.world","url":"https://flvto.world/","desc":"粘链接转 MP3 的老牌站，支持多平台","descTw":"粘鏈接轉 MP3 的老牌站，支持多平臺","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"YTMP3.cc","host":"ytmp3.cc","url":"https://ytmp3.cc/","desc":"粘链接直接转 MP3，界面极简","descTw":"粘鏈接直接轉 MP3，界面極簡","descI18n":{"en":"Paste a link, get audio","vi":"Dán liên kết, nhận âm thanh","ko":"링크를 붙여 오디오로 변환","ja":"リンクを貼って音声に変換"},"cat":"国际","state":"online"},{"name":"GoMusic","host":"music.unmeta.cn","url":"https://music.unmeta.cn/","desc":"网易云歌单导出与跨平台迁移","descTw":"網易雲歌單導出與跨平臺遷移","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"ccMixter","host":"ccmixter.org","url":"https://ccmixter.org/","desc":"CC 授权的混音与采样社区，可商用","descTw":"CC 授權的混音與採樣社區，可商用","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"looperman","host":"looperman.com","url":"https://looperman.com/","desc":"免费 loop 与采样库，做 beat 用","descTw":"免費 loop 與採樣庫，做 beat 用","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"合法","state":"online"},{"name":"Free Sound Clips","host":"soundbible.com","url":"https://soundbible.com/","desc":"免费音效片段，按 CC 授权分档","descTw":"免費音效片段，按 CC 授權分檔","descI18n":{"en":"Royalty-free, commercial use","vi":"Miễn phí bản quyền, dùng thương mại","ko":"로열티 프리, 상업적 사용 가능","ja":"ロイヤリティフリー、商用可"},"cat":"合法","state":"online"},{"name":"免费音乐下载","host":"1mp3.top","url":"https://1mp3.top/","desc":"中文搜歌直下 MP3，界面极简","descTw":"中文搜歌直下 MP3，界面極簡","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"直下","state":"online"},{"name":"allflac","host":"allflac.com","url":"https://allflac.com/","desc":"全球 FLAC 归档，注册后下载整张专辑","descTw":"全球 FLAC 歸檔，注冊後下載整張專輯","descI18n":{"en":"Search a track and download · FLAC available · Sign-up needed","vi":"Tìm bài và tải trực tiếp · Có định dạng lossless · Cần đăng ký","ko":"곡명으로 검색해 바로 다운로드 · 무손실 지원 · 가입 필요","ja":"曲名で検索して直接ダウンロード · ロスレス対応 · 登録が必要"},"cat":"无损","state":"online"},{"name":"Free MP3 Downloader","host":"freemp3.media","url":"https://freemp3.media/","desc":"关键词搜歌，结果直接给 MP3 文件","descTw":"關鍵詞搜歌，結果直接給 MP3 文件","descI18n":{"en":"Search a track and download","vi":"Tìm bài và tải trực tiếp","ko":"곡명으로 검색해 바로 다운로드","ja":"曲名で検索して直接ダウンロード"},"cat":"国际","state":"online"}]};</script>
 <script>
-﻿/* 音乐站地图 — 交互层：过滤 + FLIP + 3D 倾斜 + 计数
-   原则：所有动效只改 transform / opacity，不触发重排重绘 */
+/* 音乐站地图 — 交互层：6 语言 i18n + 过滤 + FLIP + 3D 倾斜 */
 (function () {
   const DATA = window.NAV_DATA;
   if (!DATA) return;
@@ -637,42 +768,60 @@ body::before {
   const chips = [...document.querySelectorAll(".chip")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const UI = DATA.ui || {};
+  const LANGS = ["zh-CN", "zh-TW", "en", "vi", "ko", "ja"];
   const CAT_LABEL = { 直下: "DIRECT", 无损: "LOSSLESS", 国际: "GLOBAL", 合法: "LICENSED", 工具: "TOOLS", 其它: "OTHER" };
+  const TITLES = {
+    "zh-CN": "音乐站地图 · 150+ 个免费音乐下载站实测",
+    "zh-TW": "音樂站地圖 · 150+ 個免費音樂下載站實測",
+    en: "Free music download map · 150+ sites tested",
+    vi: "Bản đồ tải nhạc miễn phí · hơn 150 trang đã thử",
+    ko: "무료 음악 다운로드 지도 · 150개 이상 검증",
+    ja: "無料音楽ダウンロード地図 · 150 以上を検証",
+  };
+
+  let lang = "zh-CN";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function descOf(s) {
+    if (lang === "zh-CN") return s.desc;
+    if (lang === "zh-TW") return s.descTw || s.desc;
+    if (s.descI18n && s.descI18n[lang]) return s.descI18n[lang];
+    return s.desc;
   }
 
   function cardHTML(s) {
     return `<a class="card" href="${s.url}" target="_blank" rel="noopener noreferrer" data-cat="${s.cat}" data-key="${(s.name + " " + s.host + " " + s.desc).toLowerCase()}">
       <span class="card__top">
         <span class="card__cat">${CAT_LABEL[s.cat] || "OTHER"}</span>
-        <span class="card__state"><i></i>在线</span>
+        <span class="card__state"><i></i>${esc((UI[lang] || {}).online || "在线")}</span>
       </span>
       <h3 class="card__name">${esc(s.name)}</h3>
       <span class="card__host">${esc(s.host)}</span>
-      <p class="card__desc">${esc(s.desc || "实测可直接打开")}</p>
-      <span class="card__go">打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+      <p class="card__desc">${esc(descOf(s))}</p>
+      <span class="card__go">${esc((UI[lang] || {}).open || "打开")} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
     </a>`;
   }
 
-  grid.innerHTML = DATA.sites.map(cardHTML).join("");
-  const cards = [...grid.children];
-
-  /* ---------- 计数：700ms 内一次到位，easeOutExpo ---------- */
+  /* ---------- 计数 ---------- */
   const T = DATA.totals || {};
   const totals = [T.tested || 0, T.online || 0, T.curated || 0, 5];
-  document.querySelectorAll("[data-count]").forEach((el, i) => {
-    const target = totals[i] != null ? totals[i] : +el.dataset.count;
-    if (reduce) { el.textContent = target; return; }
-    const t0 = performance.now();
-    (function tick(now) {
-      const p = Math.min(1, (now - t0) / 700);
-      el.textContent = Math.round(target * (1 - Math.pow(2, -10 * p)));
-      if (p < 1) requestAnimationFrame(tick);
-      else el.textContent = target;
-    })(t0);
-  });
+  function countUp() {
+    document.querySelectorAll("[data-count]").forEach((el, i) => {
+      const target = totals[i] != null ? totals[i] : +el.dataset.count;
+      if (reduce) { el.textContent = target; return; }
+      const t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min(1, (now - t0) / 700);
+        el.textContent = Math.round(target * (1 - Math.pow(2, -10 * p)));
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      })(t0);
+    });
+  }
 
   /* ---------- 分类计数 ---------- */
   const counts = { all: DATA.sites.length };
@@ -683,20 +832,85 @@ body::before {
     if (el) el.textContent = counts[c] || 0;
   });
 
-  /* ---------- 3D 倾斜 + 高光：pointermove 节流到一帧一次 ---------- */
+  /* ---------- 渲染 ---------- */
+  let cards = [];
+
+  function render() {
+    grid.innerHTML = DATA.sites.map(cardHTML).join("");
+    cards = [...grid.children];
+    grid.querySelectorAll(".card").forEach((c, i) => {
+      if (i < 9 && !reduce) c.style.animationDelay = 60 + i * 34 + "ms";
+    });
+    applyFilter(true);
+  }
+
+  /* ---------- i18n ---------- */
+  function applyLang(next, save) {
+    lang = LANGS.includes(next) ? next : "zh-CN";
+    const dict = UI[lang] || UI["zh-CN"] || {};
+    document.documentElement.lang = lang;
+    document.title = TITLES[lang] || TITLES["zh-CN"];
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      const k = el.dataset.i18nPh;
+      if (dict[k]) el.placeholder = dict[k];
+    });
+    const cur = document.getElementById("lang-cur");
+    if (cur) cur.textContent = (dict.name || "简体中文");
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.lang === lang)));
+
+    render();
+    if (save) {
+      try { localStorage.setItem("nav-lang", lang); } catch (e) {}
+    }
+  }
+
+  /* ---------- 语言菜单 ---------- */
+  const langWrap = document.getElementById("lang");
+  const langBtn = document.getElementById("lang-btn");
+  const langMenu = document.getElementById("lang-menu");
+
+  function closeMenu() {
+    langMenu.hidden = true;
+    langBtn.setAttribute("aria-expanded", "false");
+  }
+  langBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute("aria-expanded", String(open));
+  });
+  langMenu.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]");
+    if (!b) return;
+    applyLang(b.dataset.lang, true);
+    closeMenu();
+  });
+  document.addEventListener("click", (e) => {
+    if (!langWrap.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  /* ---------- 3D 倾斜 ---------- */
   if (!reduce && window.matchMedia("(hover: hover)").matches) {
     let raf = 0;
-    let lastEvent = null;
+    let ev = null;
     grid.addEventListener("pointermove", (e) => {
-      lastEvent = e;
+      ev = e;
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const card = lastEvent.target.closest(".card");
+        const card = ev.target.closest(".card");
         if (!card) return;
         const r = card.getBoundingClientRect();
-        const px = (lastEvent.clientX - r.left) / r.width;
-        const py = (lastEvent.clientY - r.top) / r.height;
+        const px = (ev.clientX - r.left) / r.width;
+        const py = (ev.clientY - r.top) / r.height;
         card.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
         card.style.setProperty("--rx", ((0.5 - py) * 7).toFixed(2) + "deg");
         card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
@@ -721,34 +935,32 @@ body::before {
     return card.dataset.key.includes(term);
   }
 
-  function applyFilter() {
-    const first = new Map();
-    cards.forEach((c) => { if (!c.hidden) first.set(c, c.getBoundingClientRect()); });
-
-    let shown = 0;
-    cards.forEach((c) => {
-      const hit = matches(c);
-      c.hidden = !hit;
-      if (hit) shown++;
-    });
-    empty.hidden = shown > 0;
-
-    if (reduce) return;
-
-    cards.forEach((c) => {
-      if (c.hidden || !first.has(c)) return;
-      const a = first.get(c);
-      const b = c.getBoundingClientRect();
-      const dx = a.left - b.left;
-      const dy = a.top - b.top;
-      if (!dx && !dy) return;
-      c.style.transition = "none";
-      c.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-      requestAnimationFrame(() => {
-        c.style.transition = "";
-        c.style.transform = "";
-      });
-    });
+  function applyFilter(silent) {
+    if (!silent) {
+      const first = new Map();
+      cards.forEach((c) => { if (!c.hidden) first.set(c, c.getBoundingClientRect()); });
+      cards.forEach((c) => { c.hidden = !matches(c); });
+      empty.hidden = cards.some((c) => !c.hidden);
+      if (!reduce) {
+        cards.forEach((c) => {
+          if (c.hidden || !first.has(c)) return;
+          const a = first.get(c);
+          const b = c.getBoundingClientRect();
+          const dx = a.left - b.left;
+          const dy = a.top - b.top;
+          if (!dx && !dy) return;
+          c.style.transition = "none";
+          c.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          requestAnimationFrame(() => {
+            c.style.transition = "";
+            c.style.transform = "";
+          });
+        });
+      }
+      return;
+    }
+    cards.forEach((c) => { c.hidden = !matches(c); });
+    empty.hidden = cards.some((c) => !c.hidden);
   }
 
   chips.forEach((chip) => {
@@ -760,7 +972,7 @@ body::before {
       chip.classList.add("is-active");
       chip.setAttribute("aria-selected", "true");
       activeCat = chip.dataset.cat;
-      applyFilter();
+      applyFilter(false);
     });
   });
 
@@ -769,7 +981,7 @@ body::before {
     clearTimeout(timer);
     timer = setTimeout(() => {
       term = q.value.trim().toLowerCase();
-      applyFilter();
+      applyFilter(false);
     }, 70);
   });
 
@@ -781,19 +993,32 @@ body::before {
     if (e.key === "Escape" && document.activeElement === q) {
       q.value = "";
       term = "";
-      applyFilter();
+      applyFilter(false);
     }
   });
 
-  /* ---------- sticky 状态偏移 ---------- */
+  /* ---------- sticky ---------- */
   const controls = document.querySelector(".controls");
   const sentinel = document.createElement("div");
   sentinel.setAttribute("aria-hidden", "true");
   controls.parentNode.insertBefore(sentinel, controls);
   new IntersectionObserver(([e]) => controls.classList.toggle("is-stuck", !e.isIntersecting), { threshold: 1 }).observe(sentinel);
 
-})();
+  /* ---------- 启动 ---------- */
+  let saved = null;
+  try { saved = localStorage.getItem("nav-lang"); } catch (e) {}
+  const nav = (navigator.language || "zh-CN").toLowerCase();
+  const detected = saved || (nav.startsWith("zh-tw") || nav.startsWith("zh-hk") ? "zh-TW"
+    : nav.startsWith("zh") ? "zh-CN"
+    : nav.startsWith("vi") ? "vi"
+    : nav.startsWith("ko") ? "ko"
+    : nav.startsWith("ja") ? "ja"
+    : nav.startsWith("en") ? "en" : "zh-CN");
 
+  countUp();
+  applyLang(detected, false);
+  langMenu.hidden = true;
+})();
 
 </script>
 </body>

@@ -582,3 +582,107 @@ body::before {
   .card { opacity: 1; transform: none; }
 }
 
+
+/* ============================== toolbar：GitHub + 语言 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  max-width: 1560px;
+  margin: 0 auto var(--s3);
+  flex-wrap: wrap;
+}
+.toolbar .eyebrow { margin: 0; }
+.toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.gh-btn,
+.lang__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--t-fast) linear, color var(--t-fast) linear, border-color var(--t-fast) linear;
+}
+.gh-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.gh-btn:hover,
+.lang__btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lang__globe { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.lang__chev { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; opacity: .65; }
+.lang { position: relative; }
+.lang__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 196px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--white);
+  border: 1.5px solid var(--line-2);
+  border-radius: 14px;
+  box-shadow: var(--sh-2);
+  z-index: 60;
+}
+.lang__menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.lang__menu button em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-4);
+}
+.lang__menu button:hover { background: var(--bg-2); }
+.lang__menu button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.lang__menu button[aria-selected="true"] em { color: rgba(255, 255, 255, .62); }
+
+/* 移动端：工具栏折行，按钮收紧 */
+@media (max-width: 720px) {
+  .toolbar { margin-bottom: 10px; gap: 8px; }
+  .toolbar .eyebrow { font-size: 12px; }
+  .gh-btn, .lang__btn { height: 34px; padding: 0 11px; font-size: 12.5px; }
+  .gh-btn span { display: none; }
+  .gh-btn { width: 34px; padding: 0; justify-content: center; }
+  .lang__menu { right: -4px; min-width: 176px; }
+  .lang__menu button { font-size: 13.5px; padding: 10px 10px; }
+}
+
+@media (max-width: 420px) {
+  .lang__btn span { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@media (max-width: 640px) {
+  .display { font-size: clamp(38px, 10.5vw, 52px); }
+  .note__list li { font-size: 14.5px; }
+  .footer__line { font-size: 13.5px; }
+}

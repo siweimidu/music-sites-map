@@ -1,4 +1,4 @@
-// 把 CSS / JS / 数据内联进 index.html：首屏只发一个请求
+// 内联 CSS / JS / 数据（含 6 语言词典）→ 单文件 index.html
 import fs from "node:fs";
 const D = "D:/deepseek-harness/default-workspace/music-nav";
 const css = fs.readFileSync(D + "/assets/style.css", "utf8");
@@ -7,8 +7,19 @@ const html = fs.readFileSync(D + "/index.src.html", "utf8");
 const data = JSON.parse(fs.readFileSync(D + "/nav-data.json", "utf8"));
 
 const slim = {
+  generated: data.generated,
   totals: data.totals,
-  sites: data.sites.map((s) => ({ name: s.name, host: s.host, url: s.url, desc: s.desc, cat: s.cat, state: s.state })),
+  ui: data.ui,
+  sites: data.sites.map((s) => ({
+    name: s.name,
+    host: s.host,
+    url: s.url,
+    desc: s.desc,
+    descTw: s.descTw,
+    descI18n: s.descI18n,
+    cat: s.cat,
+    state: s.state,
+  })),
 };
 const dataJs = "window.NAV_DATA=" + JSON.stringify(slim).replace(/</g, "\\u003c") + ";";
 

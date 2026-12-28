@@ -1,93 +1,127 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>音乐站地图 · 150+ 个免费音乐下载站实测</title>
-<meta name="description" content="150 个免费音乐下载站逐条实测，96 个在线、18 个需过验证、37 个已失效。按直下、无损、国际、合法可商用、开源工具分类的导航。" />
-<meta property="og:title" content="音乐站地图 · 150+ 个免费音乐下载站实测" />
-<meta property="og:description" content="96 个在线可用、18 个需过验证、37 个已失效，全部站点逐条实测。" />
+<meta name="description" content="150+ 个免费音乐下载站逐条实测，84 个当场可用的导航。支持简体中文、繁體中文、English、Tiếng Việt、한국어、日本語。" />
+<meta property="og:title" content="免费音乐下载站地图 · 150+ 站点实测" />
+<meta property="og:description" content="151 个候选逐条实测，84 个当场可用，按直下、无损、转码、可商用、工具分类。" />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#faf9f5" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23faf9f5'/%3E%3Cpath d='M13 22V11l9-2v11' stroke='%23c96442' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.6' cy='22.4' r='2.9' fill='%23c96442'/%3E%3Ccircle cx='19.6' cy='20.4' r='2.9' fill='%23c96442'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-<a class="skip" href="#grid">跳到站点列表</a>
+<a class="skip" href="#grid" data-i18n="skip">跳到站点列表</a>
 
 <header class="masthead" id="top">
+
+  <div class="toolbar">
+    <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span><span data-i18n="eyebrow">独立实测 · 2026-12-28 复核</span></p>
+
+    <div class="toolbar__actions">
+      <a class="gh-btn" href="https://github.com/siweimidu" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span data-i18n="github">我的 GitHub</span>
+      </a>
+
+      <div class="lang" id="lang">
+        <button class="lang__btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+          <span id="lang-cur">简体中文</span>
+          <svg class="lang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang__menu" id="lang-menu" role="listbox" aria-label="Language" hidden>
+          <li><button role="option" data-lang="zh-CN" aria-selected="true">简体中文<em>Chinese</em></button></li>
+          <li><button role="option" data-lang="zh-TW" aria-selected="false">繁體中文<em>Chinese</em></button></li>
+          <li><button role="option" data-lang="en" aria-selected="false">English<em>English</em></button></li>
+          <li><button role="option" data-lang="vi" aria-selected="false">Tiếng Việt<em>Vietnamese</em></button></li>
+          <li><button role="option" data-lang="ko" aria-selected="false">한국어<em>Korean</em></button></li>
+          <li><button role="option" data-lang="ja" aria-selected="false">日本語<em>Japanese</em></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <div class="masthead__inner">
     <div class="masthead__lead">
-      <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>独立实测 · 2026-12-28 复核</p>
       <h1 class="display">
-        <span class="line"><span>免费音乐</span></span>
-        <span class="line"><span>下载站地图</span></span>
+        <span class="line"><span data-i18n="h1a">免费音乐</span></span>
+        <span class="line"><span data-i18n="h1b">下载站地图</span></span>
       </h1>
-      <p class="lede">150+ 个站点逐条跑过 HTTP、搜索接口与真实浏览器实点，只留下当场能正常打开的。按能不能直接下、要不要注册、能否商用分成五类。</p>
+      <p class="lede" data-i18n="lede">150+ 个站点逐条跑过 HTTP、搜索接口与真实浏览器实点，只留下当场能正常打开的。按能不能直接下、要不要注册、能否商用分成五类。</p>
     </div>
 
-    <aside class="stats" aria-label="实测统计">
+    <aside class="stats" aria-label="stats">
       <div class="stat">
         <span class="stat__num" data-count="151">0</span>
-        <span class="stat__label">候选实测</span>
+        <span class="stat__label" data-i18n="statTested">候选实测</span>
       </div>
       <div class="stat">
         <span class="stat__num" data-count="84">0</span>
-        <span class="stat__label">收录可用</span>
+        <span class="stat__label" data-i18n="statOnline">收录可用</span>
       </div>
       <div class="stat">
         <span class="stat__num" data-count="59">0</span>
-        <span class="stat__label">精选条目</span>
+        <span class="stat__label" data-i18n="statCurated">精选条目</span>
       </div>
       <div class="stat">
         <span class="stat__num" data-count="5">0</span>
-        <span class="stat__label">用途分类</span>
+        <span class="stat__label" data-i18n="statCats">用途分类</span>
       </div>
     </aside>
   </div>
 
   <div class="ticker" aria-hidden="true">
-    <div class="ticker__track"><span>直下 20</span><span>无损 15</span><span>国际转码 27</span><span>可商用 18</span><span>工具 4</span><span class="ticker__note">84 个站全部当场验证可打开</span></div>
+    <div class="ticker__track">
+      <span><span data-i18n="tickDirect">直下</span> <b>20</b></span>
+      <span><span data-i18n="tickLossless">无损</span> <b>15</b></span>
+      <span><span data-i18n="tickGlobal">国际转码</span> <b>27</b></span>
+      <span><span data-i18n="tickLicensed">可商用</span> <b>18</b></span>
+      <span><span data-i18n="tickTools">工具</span> <b>4</b></span>
+      <span class="ticker__note" data-i18n="tickNote">84 个站全部当场验证可打开</span>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="controls" aria-label="搜索与筛选">
+  <section class="controls" aria-label="search and filter">
     <div class="controls__inner">
       <div class="search" role="search">
         <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-        <input id="q" type="search" placeholder="搜站名、域名或用途，比如「无损」「flac」「周刊」" autocomplete="off" aria-label="搜索站点" />
+        <input id="q" type="search" data-i18n-ph="search" placeholder="搜站名、域名或用途，比如「无损」「flac」" autocomplete="off" aria-label="search" />
         <kbd class="search__hint">/</kbd>
       </div>
-      <div class="chips" id="chips" role="tablist" aria-label="按用途筛选">
-        <button class="chip is-active" data-cat="all" role="tab" aria-selected="true">全部<em id="c-all">0</em></button>
-        <button class="chip" data-cat="直下" role="tab" aria-selected="false">直接下<em id="c-直下">0</em></button>
-        <button class="chip" data-cat="无损" role="tab" aria-selected="false">无损<em id="c-无损">0</em></button>
-        <button class="chip" data-cat="国际" role="tab" aria-selected="false">国际转码<em id="c-国际">0</em></button>
-        <button class="chip" data-cat="合法" role="tab" aria-selected="false">可商用<em id="c-合法">0</em></button>
-        <button class="chip" data-cat="工具" role="tab" aria-selected="false">工具<em id="c-工具">0</em></button>
+      <div class="chips" id="chips" role="tablist" aria-label="filter">
+        <button class="chip is-active" data-cat="all" role="tab" aria-selected="true"><span data-i18n="chipAll">全部</span><em id="c-all">0</em></button>
+        <button class="chip" data-cat="直下" role="tab" aria-selected="false"><span data-i18n="chipDirect">直接下</span><em id="c-直下">0</em></button>
+        <button class="chip" data-cat="无损" role="tab" aria-selected="false"><span data-i18n="chipLossless">无损</span><em id="c-无损">0</em></button>
+        <button class="chip" data-cat="国际" role="tab" aria-selected="false"><span data-i18n="chipGlobal">国际转码</span><em id="c-国际">0</em></button>
+        <button class="chip" data-cat="合法" role="tab" aria-selected="false"><span data-i18n="chipLicensed">可商用</span><em id="c-合法">0</em></button>
+        <button class="chip" data-cat="工具" role="tab" aria-selected="false"><span data-i18n="chipTools">工具</span><em id="c-工具">0</em></button>
       </div>
     </div>
   </section>
 
-  <section class="grid" id="grid" aria-label="站点列表"></section>
+  <section class="grid" id="grid" aria-label="sites"></section>
 
-  <p class="empty" id="empty" hidden>没有匹配的站点。换个词，或点「全部」。</p>
+  <p class="empty" id="empty" hidden data-i18n="empty">没有匹配的站点。换个词，或点「全部」。</p>
 
-  <section class="note" aria-label="怎么测的">
-    <h2 class="section-title">怎么测的</h2>
+  <section class="note" aria-label="method">
+    <h2 class="section-title" data-i18n="noteTitle">怎么测的</h2>
     <ol class="note__list">
-      <li><b>HTTP 层</b>：150 个域名逐个请求，记状态码、标题、广告联盟脚本命中和音频链接数。</li>
-      <li><b>对照层</b>：同一站用真歌名和随机乱码各搜一次，比音频链接增量，防止把导航里的「下载」二字当能力。</li>
-      <li><b>浏览器层</b>：70 多个站真开真搜，输「稻香」数命中、下载词和音频锚点。</li>
-      <li><b>收录标准</b>：只收当场能正常打开的站。命令行判死的会用真实浏览器再复查一遍，浏览器仍停在验证页或打不开的直接剔除，不上榜。</li>
+      <li data-i18n="note1">HTTP 层：151 个域名逐个请求，记状态码、标题、广告联盟脚本命中与音频链接数。</li>
+      <li data-i18n="note2">对照层：同一站用真歌名和随机乱码各搜一次，比音频链接增量，防止把导航里的「下载」二字当能力。</li>
+      <li data-i18n="note3">浏览器层：70 多个站真开真搜，输入「稻香」数命中、下载词与音频锚点。</li>
+      <li data-i18n="note4">收录标准：只收当场能正常打开的站。命令行判死的用真实浏览器复查，仍停在验证页或打不开的直接剔除。</li>
     </ol>
   </section>
 </main>
 
 <footer class="footer">
-  <p class="footer__line">前三类多为第三方解析或资源站，下载内容归版权方；第四类按 CC 条款署名即可商用。</p>
-  <p class="footer__meta">数据生成于 <span class="mono">2026-12-28</span> · 每周复跑一次 · 站挂了就换下一个</p>
+  <p class="footer__line" data-i18n="footerLine">前三类多为第三方解析站或资源站，下载内容归版权方；「可商用」一栏的 CC 授权作品按对应条款署名即可商用。</p>
+  <p class="footer__meta" data-i18n="footerMeta">数据生成于 2026-12-28 · 每周复跑一次 · 站挂了就换下一个</p>
 </footer>
 
 <script src="nav-data.js"></script>
