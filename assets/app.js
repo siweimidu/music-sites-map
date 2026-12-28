@@ -1,4 +1,5 @@
-/* 音乐站地图 — 原生交互层：过滤 + FLIP + spotlight + count-up */
+/* 音乐站地图 — 交互层：过滤 + FLIP + 3D 倾斜 + 计数
+   原则：所有动效只改 transform / opacity，不触发重排重绘 */
 (function () {
   const DATA = window.NAV_DATA;
   if (!DATA) return;
@@ -9,31 +10,44 @@
   const chips = [...document.querySelectorAll(".chip")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const STATE_LABEL = { online: "在线", guarded: "需过验证", offline: "已失效" };
   const CAT_LABEL = { 直下: "DIRECT", 无损: "LOSSLESS", 国际: "GLOBAL", 合法: "LICENSED", 工具: "TOOLS", 其它: "OTHER" };
-
-  /* ---------------- 卡片 ---------------- */
-  function cardHTML(s) {
-    const label = STATE_LABEL[s.state] || "在线";
-    return `<a class="card" href="${s.url}" target="_blank" rel="noopener noreferrer" data-cat="${s.cat}" data-state="${s.state}" data-key="${(s.name + " " + s.host + " " + s.desc).toLowerCase()}">
-      <span class="card__top">
-        <span class="card__cat">${CAT_LABEL[s.cat] || "OTHER"}</span>
-        <span class="card__state" data-state="${s.state}"><i></i>${label}</span>
-      </span>
-      <h3 class="card__name">${esc(s.name)}</h3>
-      <span class="card__host">${esc(s.host)}</span>
-      <p class="card__desc">${esc(s.desc || "实测可打开的免费音乐站点")}</p>
-      <span class="card__go">打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
-    </a>`;
-  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  grid.innerHTML = DATA.sites.map(cardHTML).join("");
+  function cardHTML(s) {
+    return `<a class="card" href="${s.url}" target="_blank" rel="noopener noreferrer" data-cat="${s.cat}" data-key="${(s.name + " " + s.host + " " + s.desc).toLowerCase()}">
+      <span class="card__top">
+        <span class="card__cat">${CAT_LABEL[s.cat] || "OTHER"}</span>
+        <span class="card__state"><i></i>在线</span>
+      </span>
+      <h3 class="card__name">${esc(s.name)}</h3>
+      <span class="card__host">${esc(s.host)}</span>
+      <p class="card__desc">${esc(s.desc || "实测可直接打开")}</p>
+      <span class="card__go">打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+    </a>`;
+  }
 
-  /* ---------------- 计数 ---------------- */
+  grid.innerHTML = DATA.sites.map(cardHTML).join("");
+  const cards = [...grid.children];
+
+  /* ---------- 计数：700ms 内一次到位，easeOutExpo ---------- */
+  const T = DATA.totals || {};
+  const totals = [T.tested || 0, T.online || 0, T.curated || 0, 5];
+  document.querySelectorAll("[data-count]").forEach((el, i) => {
+    const target = totals[i] != null ? totals[i] : +el.dataset.count;
+    if (reduce) { el.textContent = target; return; }
+    const t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min(1, (now - t0) / 700);
+      el.textContent = Math.round(target * (1 - Math.pow(2, -10 * p)));
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    })(t0);
+  });
+
+  /* ---------- 分类计数 ---------- */
   const counts = { all: DATA.sites.length };
   DATA.sites.forEach((s) => (counts[s.cat] = (counts[s.cat] || 0) + 1));
   document.getElementById("c-all").textContent = counts.all;
@@ -42,53 +56,35 @@
     if (el) el.textContent = counts[c] || 0;
   });
 
-  /* ---------------- count-up ---------------- */
-  const T = DATA.totals || {};
-  const totals = [T.tested || 0, T.online || 0, T.curated || 0, 5];
-  document.querySelectorAll("[data-count]").forEach((el, i) => {
-    const target = totals[i] != null ? totals[i] : +el.dataset.count;
-    if (reduce) { el.textContent = target; return; }
-    const t0 = performance.now();
-    const dur = 1100;
-    (function tick(t) {
-      const p = Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    })(t0);
-  });
-
-  /* ---------------- 入场 ---------------- */
-  const cards = [...grid.children];
-  cards.forEach((c, i) => (c.style.setProperty("--d", Math.min(i, 24) * 34 + "ms")));
-
-  if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
-    );
-    cards.forEach((c) => io.observe(c));
-  } else {
-    cards.forEach((c) => c.classList.add("in"));
+  /* ---------- 3D 倾斜 + 高光：pointermove 节流到一帧一次 ---------- */
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    let raf = 0;
+    let lastEvent = null;
+    grid.addEventListener("pointermove", (e) => {
+      lastEvent = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const card = lastEvent.target.closest(".card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        const px = (lastEvent.clientX - r.left) / r.width;
+        const py = (lastEvent.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 7).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+    });
+    grid.addEventListener("pointerleave", () => {
+      cards.forEach((c) => {
+        c.style.setProperty("--rx", "0deg");
+        c.style.setProperty("--ry", "0deg");
+      });
+    });
   }
 
-  /* ---------------- spotlight ---------------- */
-  grid.addEventListener("pointermove", (e) => {
-    const card = e.target.closest(".card");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-    card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-  });
-
-  /* ---------------- 过滤 + FLIP ---------------- */
+  /* ---------- 过滤 + FLIP ---------- */
   let activeCat = "all";
   let term = "";
 
@@ -99,9 +95,8 @@
   }
 
   function applyFilter() {
-    const visible = cards.filter((c) => !c.hidden);
     const first = new Map();
-    visible.forEach((c) => first.set(c, c.getBoundingClientRect()));
+    cards.forEach((c) => { if (!c.hidden) first.set(c, c.getBoundingClientRect()); });
 
     let shown = 0;
     cards.forEach((c) => {
@@ -111,29 +106,22 @@
     });
     empty.hidden = shown > 0;
 
-    if (reduce) {
-      cards.forEach((c) => c.classList.add("in"));
-      return;
-    }
+    if (reduce) return;
 
-    // FLIP：留下来的卡片从旧位置弹回新位置
-    const moved = cards.filter((c) => !c.hidden && first.has(c) && first.get(c).top !== c.getBoundingClientRect().top);
-    moved.forEach((c) => {
+    cards.forEach((c) => {
+      if (c.hidden || !first.has(c)) return;
       const a = first.get(c);
       const b = c.getBoundingClientRect();
       const dx = a.left - b.left;
       const dy = a.top - b.top;
       if (!dx && !dy) return;
       c.style.transition = "none";
-      c.style.transform = `translate(${dx}px, ${dy}px)`;
+      c.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
       requestAnimationFrame(() => {
         c.style.transition = "";
         c.style.transform = "";
-        c.style.transitionDelay = "0ms";
       });
     });
-    // 新出现的卡片补入场
-    cards.filter((c) => !c.hidden && !first.has(c)).forEach((c) => c.classList.add("in"));
   }
 
   chips.forEach((chip) => {
@@ -155,10 +143,9 @@
     timer = setTimeout(() => {
       term = q.value.trim().toLowerCase();
       applyFilter();
-    }, 90);
+    }, 70);
   });
 
-  // "/" 聚焦，Esc 清空
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== q) {
       e.preventDefault();
@@ -171,14 +158,22 @@
     }
   });
 
-  /* ---------------- sticky 状态 ---------------- */
+  /* ---------- sticky 状态偏移 ---------- */
   const controls = document.querySelector(".controls");
   const sentinel = document.createElement("div");
   sentinel.setAttribute("aria-hidden", "true");
   controls.parentNode.insertBefore(sentinel, controls);
   new IntersectionObserver(([e]) => controls.classList.toggle("is-stuck", !e.isIntersecting), { threshold: 1 }).observe(sentinel);
 
-  /* ticker 复制一份，做无缝滚动 */
+  /* ---------- ticker：复制一份做无缝，滚动时暂停省电 ---------- */
   const track = document.querySelector(".ticker__track");
-  if (track) track.innerHTML += track.innerHTML;
+  if (track) {
+    track.innerHTML += track.innerHTML;
+    let idle = 0;
+    window.addEventListener("scroll", () => {
+      track.classList.add("is-paused");
+      clearTimeout(idle);
+      idle = setTimeout(() => track.classList.remove("is-paused"), 160);
+    }, { passive: true });
+  }
 })();
