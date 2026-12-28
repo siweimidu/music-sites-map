@@ -1,0 +1,10 @@
+﻿_skills/
+*.log
+site-verify.json
+browser-dns.json
+nav-data.json
+verify.mjs
+retry.mjs
+build-data.mjs
+polish.mjs
+serve.mjs

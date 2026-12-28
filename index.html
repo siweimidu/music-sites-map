@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>音乐站地图 · 150 个免费音乐下载站实测</title>
+<meta name="description" content="150 个免费音乐下载站逐条实测，96 个在线、18 个需过验证、37 个已失效。按直下、无损、国际、合法可商用、开源工具分类的导航。" />
+<meta property="og:title" content="音乐站地图 · 150 个免费音乐下载站实测" />
+<meta property="og:description" content="96 个在线可用、18 个需过验证、37 个已失效，全部站点逐条实测。" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#faf9f5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23faf9f5'/%3E%3Cpath d='M13 22V11l9-2v11' stroke='%23c96442' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.6' cy='22.4' r='2.9' fill='%23c96442'/%3E%3Ccircle cx='19.6' cy='20.4' r='2.9' fill='%23c96442'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Poppins:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<a class="skip" href="#grid">跳到站点列表</a>
+
+<header class="masthead" id="top">
+  <div class="masthead__inner">
+    <div class="masthead__lead">
+      <p class="eyebrow"><span class="dot dot--live" aria-hidden="true"></span>独立实测 · 2026-12-28 复核</p>
+      <h1 class="display">
+        <span class="line"><span>免费音乐</span></span>
+        <span class="line"><span>下载站地图</span></span>
+      </h1>
+      <p class="lede">150 个站点逐条跑过 HTTP、搜索接口与浏览器实点。留下的按能不能直接下、要不要注册、能否商用分成五类，掉了的也留着，省你再踩一次。</p>
+    </div>
+
+    <aside class="stats" aria-label="实测统计">
+      <div class="stat">
+        <span class="stat__num" data-count="150">0</span>
+        <span class="stat__label">候选实测</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-count="96">0</span>
+        <span class="stat__label">当前在线</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-count="18">0</span>
+        <span class="stat__label">需过验证</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num stat__num--dead" data-count="37">0</span>
+        <span class="stat__label">已失效</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>mp3down.cc 在线</span><span>米兔音乐 在线</span><span>51 无损音乐 在线</span><span>歌曲宝 需过 CF 验证</span><span>pjmp3.de 域名不存在</span><span>1music.cc 反诈提醒页</span><span>y2mate 已被 IFPI 接管</span><span>cobalt 在线</span><span>音乐搜索器 在线</span><span>Pixabay 需过验证</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="搜索与筛选">
+    <div class="controls__inner">
+      <div class="search" role="search">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+        <input id="q" type="search" placeholder="搜站名、域名或用途，比如「无损」「flac」「周刊」" autocomplete="off" aria-label="搜索站点" />
+        <kbd class="search__hint">/</kbd>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="按用途筛选">
+        <button class="chip is-active" data-cat="all" role="tab" aria-selected="true">全部<em id="c-all">0</em></button>
+        <button class="chip" data-cat="直下" role="tab" aria-selected="false">直接下<em id="c-直下">0</em></button>
+        <button class="chip" data-cat="无损" role="tab" aria-selected="false">无损<em id="c-无损">0</em></button>
+        <button class="chip" data-cat="国际" role="tab" aria-selected="false">国际转码<em id="c-国际">0</em></button>
+        <button class="chip" data-cat="合法" role="tab" aria-selected="false">可商用<em id="c-合法">0</em></button>
+        <button class="chip" data-cat="工具" role="tab" aria-selected="false">工具<em id="c-工具">0</em></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-label="站点列表"></section>
+
+  <p class="empty" id="empty" hidden>没有匹配的站点。换个词，或点「全部」。</p>
+
+  <section class="graveyard" aria-label="已失效站点">
+    <div class="graveyard__head">
+      <h2 class="section-title">已经不能用的</h2>
+      <p class="section-note">域名还在、内容已经换了。这一栏专门留着，省得你按老名单一个个点进去才发现是博彩页或者反诈提醒页。</p>
+    </div>
+    <ul class="dead-list" id="dead-list"></ul>
+  </section>
+
+  <section class="note" aria-label="怎么测的">
+    <h2 class="section-title">怎么测的</h2>
+    <ol class="note__list">
+      <li><b>HTTP 层</b>：150 个域名逐个请求，记状态码、标题、广告联盟脚本命中和音频链接数。</li>
+      <li><b>对照层</b>：同一站用真歌名和随机乱码各搜一次，比音频链接增量，防止把导航里的「下载」二字当能力。</li>
+      <li><b>浏览器层</b>：70 多个站真开真搜，输「稻香」数命中、下载词和音频锚点。</li>
+      <li><b>状态三档</b>：在线＝200 且标题正常；需过验证＝403/429 或 Cloudflare 挑战页，浏览器过一次就能进；已失效＝域名不解析、源站 5xx 或页面已被替换。</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer__line">前三类多为第三方解析或资源站，下载内容归版权方；第四类按 CC 条款署名即可商用。</p>
+  <p class="footer__meta">数据生成于 <span class="mono">2026-12-28</span> · 每周复跑一次 · 站挂了就换下一个</p>
+</footer>
+
+<script src="nav-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
