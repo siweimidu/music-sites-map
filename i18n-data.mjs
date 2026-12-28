@@ -29,7 +29,7 @@ const UI = {
     name: "简体中文",
     eyebrow: "独立实测 · 2026-12-28 复核",
     h1a: "免费音乐", h1b: "下载站地图",
-    lede: "150+ 个站点逐条跑过 HTTP、搜索接口与真实浏览器实点，只留下当场能正常打开的。按能不能直接下、要不要注册、能否商用分成五类。",
+    lede: "151 个候选逐条跑过 HTTP、搜索接口与真实浏览器，只有 84 个当场能正常打开，其余全部剔除。留下的按能不能直接下、要不要注册、能否商用分成五类。",
     statTested: "候选实测", statOnline: "收录可用", statCurated: "精选条目", statCats: "用途分类",
     tickDirect: "直下", tickLossless: "无损", tickGlobal: "国际转码", tickLicensed: "可商用", tickTools: "工具",
     tickNote: "84 个站全部当场验证可打开",
@@ -51,7 +51,7 @@ const UI = {
     name: "繁體中文",
     eyebrow: "獨立實測 · 2026-12-28 複核",
     h1a: "免費音樂", h1b: "下載站地圖",
-    lede: "150+ 個站點逐條跑過 HTTP、搜尋介面與真實瀏覽器實點，只留下當場能正常開啟的。按能不能直接下、要不要註冊、能否商用分成五類。",
+    lede: "151 個候選逐條跑過 HTTP、搜尋介面與真實瀏覽器，只有 84 個當場能正常開啟，其餘全部剔除。留下的按能不能直接下、要不要註冊、能否商用分成五類。",
     statTested: "候選實測", statOnline: "收錄可用", statCurated: "精選條目", statCats: "用途分類",
     tickDirect: "直下", tickLossless: "無損", tickGlobal: "國際轉碼", tickLicensed: "可商用", tickTools: "工具",
     tickNote: "84 個站全部當場驗證可開啟",
@@ -73,7 +73,7 @@ const UI = {
     name: "English",
     eyebrow: "Independently tested · rechecked 2026-12-28",
     h1a: "Free music", h1b: "download map",
-    lede: "150+ sites were probed one by one over HTTP, their search endpoints, and a real browser. Only the ones that actually opened were kept, split into five groups by how they work.",
+    lede: "151 candidates were probed one by one over HTTP, their search endpoints and a real browser. Only 84 opened cleanly — everything else was cut. The survivors are sorted into five groups.",
     statTested: "tested", statOnline: "listed", statCurated: "hand-picked", statCats: "categories",
     tickDirect: "direct", tickLossless: "lossless", tickGlobal: "converters", tickLicensed: "licensed", tickTools: "tools",
     tickNote: "all 84 opened on the spot",
@@ -95,7 +95,7 @@ const UI = {
     name: "Tiếng Việt",
     eyebrow: "Tự kiểm chứng · rà lại 2026-12-28",
     h1a: "Bản đồ trang", h1b: "tải nhạc miễn phí",
-    lede: "Hơn 150 trang đã được thử từng cái qua HTTP, giao diện tìm kiếm và trình duyệt thật. Chỉ giữ lại những trang mở được ngay, chia thành năm nhóm theo cách dùng.",
+    lede: "151 trang đã được thử từng cái qua HTTP, giao diện tìm kiếm và trình duyệt thật. Chỉ 84 trang mở được ngay, số còn lại bị loại. Những trang còn lại chia thành năm nhóm.",
     statTested: "đã thử", statOnline: "đang có", statCurated: "tuyển chọn", statCats: "nhóm",
     tickDirect: "tải trực tiếp", tickLossless: "lossless", tickGlobal: "chuyển đổi", tickLicensed: "bản quyền mở", tickTools: "công cụ",
     tickNote: "cả 84 trang đều mở được ngay",
@@ -117,7 +117,7 @@ const UI = {
     name: "한국어",
     eyebrow: "직접 검증 · 2026-12-28 재확인",
     h1a: "무료 음악", h1b: "다운로드 지도",
-    lede: "150개 이상의 사이트를 HTTP, 검색 인터페이스, 실제 브라우저로 하나씩 확인했습니다. 그 자리에서 열린 곳만 남기고 쓰는 방식에 따라 다섯 갈래로 나눴습니다.",
+    lede: "151개 후보를 HTTP, 검색 인터페이스, 실제 브라우저로 하나씩 확인했습니다. 그 자리에서 열린 곳은 84개뿐이고 나머지는 모두 제외했습니다. 남은 사이트를 쓰는 방식에 따라 다섯 갈래로 나눴습니다.",
     statTested: "검증", statOnline: "수록", statCurated: "엄선", statCats: "분류",
     tickDirect: "직접 다운로드", tickLossless: "무손실", tickGlobal: "변환", tickLicensed: "라이선스", tickTools: "도구",
     tickNote: "84개 모두 그 자리에서 열림",
@@ -139,7 +139,7 @@ const UI = {
     name: "日本語",
     eyebrow: "独自検証 · 2026-12-28 再確認",
     h1a: "無料音楽", h1b: "ダウンロード地図",
-    lede: "150 以上のサイトを HTTP、検索インターフェース、実際のブラウザで 1 件ずつ確認しました。その場で開けたものだけを残し、使い方で 5 分類しています。",
+    lede: "151 件の候補を HTTP、検索インターフェース、実際のブラウザで 1 件ずつ確認しました。その場で開けたのは 84 件だけで、残りはすべて除外しました。残ったサイトを使い方で 5 分類しています。",
     statTested: "検証", statOnline: "収録", statCurated: "厳選", statCats: "分類",
     tickDirect: "直接 DL", tickLossless: "ロスレス", tickGlobal: "変換", tickLicensed: "ライセンス", tickTools: "ツール",
     tickNote: "84 件すべてその場で開けました",
@@ -179,4 +179,5 @@ fs.writeFileSync(D + "/i18n.json", JSON.stringify({ ui: UI }, null, 1));
 fs.writeFileSync(D + "/nav-data.json", JSON.stringify(d, null, 1));
 fs.writeFileSync(D + "/nav-data.js", "window.NAV_DATA=" + JSON.stringify(d).replace(/</g, "\\u003c") + ";", "utf8");
 console.log("langs", Object.keys(UI).length, "| tw sample:", d.sites[0].descTw, "| en sample:", d.sites[0].descI18n.en);
+
 
