@@ -686,3 +686,11 @@ body::before {
   .note__list li { font-size: 14.5px; }
   .footer__line { font-size: 13.5px; }
 }
+
+/* [hidden] 必须真正隐藏：卡片是 display:flex，会盖掉 UA 的 display:none */
+.card[hidden],
+.grid > [hidden] {
+  display: none !important;
+}
+.empty[hidden] { display: none !important; }
+.lang__menu[hidden] { display: none !important; }
