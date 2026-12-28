@@ -1,4 +1,4 @@
-/* 音乐站地图 — 交互层：过滤 + FLIP + 3D 倾斜 + 计数
+﻿/* 音乐站地图 — 交互层：过滤 + FLIP + 3D 倾斜 + 计数
    原则：所有动效只改 transform / opacity，不触发重排重绘 */
 (function () {
   const DATA = window.NAV_DATA;
@@ -165,15 +165,5 @@
   controls.parentNode.insertBefore(sentinel, controls);
   new IntersectionObserver(([e]) => controls.classList.toggle("is-stuck", !e.isIntersecting), { threshold: 1 }).observe(sentinel);
 
-  /* ---------- ticker：复制一份做无缝，滚动时暂停省电 ---------- */
-  const track = document.querySelector(".ticker__track");
-  if (track) {
-    track.innerHTML += track.innerHTML;
-    let idle = 0;
-    window.addEventListener("scroll", () => {
-      track.classList.add("is-paused");
-      clearTimeout(idle);
-      idle = setTimeout(() => track.classList.remove("is-paused"), 160);
-    }, { passive: true });
-  }
 })();
+

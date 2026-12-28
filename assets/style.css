@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    音乐站地图 — 高对比 Claude 亮色版
    可读性优先级：字号 ↑ / 对比度 ≥ 7:1 / 系统字体零加载
    动效优先级：只用 transform + opacity，交给合成器
@@ -45,8 +45,6 @@ body {
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
@@ -124,7 +122,7 @@ body::before {
   font-weight: 700;
   font-size: clamp(38px, 5.6vw, 84px);
   line-height: 1.08;
-  letter-spacing: -.02em;
+  letter-spacing: -.01em;
   color: var(--ink);
 }
 
@@ -198,17 +196,17 @@ body::before {
 }
 .ticker__track {
   display: flex;
-  gap: var(--s6);
-  padding: 10px 0;
-  width: max-content;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  padding: 10px clamp(20px, 5vw, 64px);
   font-family: var(--sans);
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-3);
-  animation: slide 52s linear infinite;
-  will-change: transform;
+  max-width: 1560px;
+  margin: 0 auto;
 }
-.ticker__track.is-paused { animation-play-state: paused; }
+.ticker__note { color: var(--brand-600); font-weight: 600; }
 .ticker__track span {
   white-space: nowrap;
   display: inline-block;
@@ -218,16 +216,11 @@ body::before {
   content: "";
   display: inline-block;
   width: 4px; height: 4px;
-  margin-right: 12px;
+  margin-right: 10px;
   border-radius: 50%;
   background: var(--brand-400);
   vertical-align: 3px;
 }
-@keyframes slide {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
 /* ============================== controls */
 .controls {
   position: sticky;
@@ -451,7 +444,7 @@ body::before {
 }
 .card__desc {
   margin: auto 0 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.62;
   color: var(--ink-2);
   display: -webkit-box;
@@ -588,3 +581,4 @@ body::before {
   .display .line > span { transform: none; }
   .card { opacity: 1; transform: none; }
 }
+

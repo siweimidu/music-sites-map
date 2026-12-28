@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -10,7 +10,540 @@
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#faf9f5" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23faf9f5'/%3E%3Cpath d='M13 22V11l9-2v11' stroke='%23c96442' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='10.6' cy='22.4' r='2.9' fill='%23c96442'/%3E%3Ccircle cx='19.6' cy='20.4' r='2.9' fill='%23c96442'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/style.css" />
+<style>
+:root {
+  --brand-100: #f4e0d5;
+  --brand-200: #e8bfa9;
+  --brand-400: #cf7452;
+  --brand-500: #c96442;
+  --brand-600: #a8451f;
+  --bg: #faf9f5;
+  --bg-2: #f3f1e9;
+  --bg-3: #e9e5d8;
+  --ink: #1b1811;
+  --ink-2: #2e2a21;
+  --ink-3: #46423a;
+  --ink-4: #635e52;
+  --line: #d6d1c1;
+  --line-2: #c4beac;
+  --white: #ffffff;
+  --ok: #4f6538;
+  --warn: #8a5c12;
+  --dead: #9c2323;
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "PingFang SC", monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --r-2: 10px; --r-3: 14px; --r-4: 18px; --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(27, 24, 17, .06), 0 6px 16px -8px rgba(27, 24, 17, .18);
+  --sh-2: 0 2px 8px rgba(27, 24, 17, .08), 0 22px 48px -20px rgba(27, 24, 17, .30);
+  --e-out: cubic-bezier(.22, 1, .36, 1);
+  --e-back: cubic-bezier(.34, 1.4, .64, 1);
+  --t-fast: 160ms;
+  --t-std: 260ms;
+  --t-med: 420ms;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(900px 520px at 82% -10%, rgba(201, 100, 66, .09), transparent 62%);
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: var(--s4);
+  z-index: 50;
+  padding: var(--s2) var(--s4);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--r-2);
+  font-size: 14px;
+}
+.skip:focus { left: var(--s4); }
+.mono { font-family: var(--mono); font-size: .93em; }
+.masthead {
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 5vw, 64px) 0;
+}
+.masthead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1560px;
+  margin: 0 auto;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s3);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.dot--live {
+  background: var(--brand-500);
+  animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+.display {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(38px, 5.6vw, 84px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.display .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+}
+.display .line > span {
+  display: block;
+  transform: translate3d(0, 105%, 0);
+  animation: rise var(--t-med) var(--e-out) forwards;
+  will-change: transform;
+}
+.display .line:nth-child(1) > span { animation-delay: 40ms; }
+.display .line:nth-child(2) > span { animation-delay: 110ms; }
+@keyframes rise {
+  to { transform: translate3d(0, 0, 0); }
+}
+.lede {
+  max-width: 44ch;
+  margin: var(--s4) 0 0;
+  font-size: clamp(15.5px, 1.05vw, 17px);
+  line-height: 1.78;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(112px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  overflow: hidden;
+}
+.stat {
+  padding: var(--s4) var(--s5) var(--s3);
+  background: var(--white);
+}
+.stat__num {
+  display: block;
+  font-family: var(--sans);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.stat__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
+.ticker {
+  margin-top: clamp(16px, 2vw, 26px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.ticker__track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  padding: 10px clamp(20px, 5vw, 64px);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  max-width: 1560px;
+  margin: 0 auto;
+}
+.ticker__note { color: var(--brand-600); font-weight: 600; }
+.ticker__track span {
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1.5;
+}
+.ticker__track span::before {
+  content: "";
+  display: inline-block;
+  width: 4px; height: 4px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--brand-400);
+  vertical-align: 3px;
+}
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-top: clamp(12px, 1.6vw, 20px);
+  padding: var(--s3) clamp(20px, 5vw, 64px);
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast) linear, box-shadow var(--t-fast) linear;
+}
+.controls.is-stuck {
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 20px -18px rgba(27, 24, 17, .5);
+}
+.controls__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  max-width: 1560px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex: 1 1 300px;
+  max-width: 480px;
+  padding: 0 var(--s4) 0 var(--s5);
+  height: 50px;
+  background: var(--white);
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-pill);
+  transition: border-color var(--t-fast) linear, box-shadow var(--t-fast) linear;
+}
+.search:focus-within {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px rgba(201, 100, 66, .16);
+}
+.search__icon {
+  width: 17px; height: 17px;
+  flex: none;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.search input::placeholder { color: var(--ink-4); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search__hint {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 var(--s4);
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--t-fast) linear, color var(--t-fast) linear, border-color var(--t-fast) linear, transform var(--t-fast) var(--e-back);
+}
+.chip em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-4);
+}
+.chip:hover { border-color: var(--ink-4); }
+.chip:active { transform: scale(.97); }
+.chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.chip.is-active em { color: rgba(255, 255, 255, .7); }
+.chip:focus-visible { outline: 2px solid var(--brand-500); outline-offset: 2px; }
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.2vw, 18px);
+  max-width: 1560px;
+  margin: clamp(16px, 2vw, 28px) auto 0;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 186px;
+  padding: var(--s5);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-4);
+  background: var(--white);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: none;
+  transition: transform var(--t-std) var(--e-out), border-color var(--t-fast) linear, box-shadow var(--t-std) var(--e-out);
+  contain: layout paint style;
+}
+.card:nth-child(-n+9) {
+  animation: card-in var(--t-med) var(--e-out) backwards;
+}
+.card:nth-child(1) { animation-delay: 60ms; }
+.card:nth-child(2) { animation-delay: 95ms; }
+.card:nth-child(3) { animation-delay: 130ms; }
+.card:nth-child(4) { animation-delay: 165ms; }
+.card:nth-child(5) { animation-delay: 200ms; }
+.card:nth-child(6) { animation-delay: 235ms; }
+.card:nth-child(7) { animation-delay: 270ms; }
+.card:nth-child(8) { animation-delay: 305ms; }
+.card:nth-child(9) { animation-delay: 340ms; }
+@keyframes card-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-std) linear;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(201, 100, 66, .13), transparent 70%);
+}
+.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card:hover, .card:focus-visible {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, -4px, 0);
+  border-color: var(--brand-400);
+  box-shadow: var(--sh-2);
+  outline: none;
+}
+.card:focus-visible { border-color: var(--brand-500); }
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.card__cat {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: var(--ink-4);
+}
+.card__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ok);
+}
+.card__state i {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.card__name {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.card__host {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--brand-600);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card__desc {
+  margin: auto 0 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-600);
+  transition: gap var(--t-fast) var(--e-back);
+}
+.card__go svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.card:hover .card__go { gap: 10px; }
+.empty {
+  max-width: 1560px;
+  margin: var(--s6) auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+  font-size: 16px;
+  color: var(--ink-3);
+}
+.note {
+  position: relative;
+  z-index: 1;
+  max-width: 1560px;
+  margin: clamp(56px, 7vw, 96px) auto 0;
+  padding: 0 clamp(20px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, .5fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+}
+.section-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.note__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+  display: grid;
+  gap: var(--s4);
+}
+.note__list li {
+  counter-increment: n;
+  position: relative;
+  padding-left: var(--s7);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.note__list li::before {
+  content: "0" counter(n);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-600);
+}
+.note__list b { font-weight: 700; color: var(--ink); }
+.footer {
+  position: relative;
+  z-index: 1;
+  max-width: 1560px;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+  padding: var(--s5) clamp(20px, 5vw, 64px) var(--s7);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s5);
+  flex-wrap: wrap;
+}
+.footer__line {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.footer__meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-4);
+}
+@media (max-width: 1180px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  body { font-size: 16px; }
+  .masthead__inner { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s5); }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .note { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .display { font-size: clamp(34px, 9vw, 56px); }
+  .card { min-height: 0; padding: var(--s4); }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls { padding-left: 14px; padding-right: 14px; }
+  .search { height: 46px; flex-basis: 100%; max-width: none; }
+  .chip { height: 34px; font-size: 13.5px; padding: 0 13px; }
+  .footer { flex-direction: column; gap: var(--s3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .display .line > span { transform: none; }
+  .card { opacity: 1; transform: none; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#grid">跳到站点列表</a>
@@ -92,7 +625,178 @@
   <p class="footer__meta">数据生成于 <span class="mono">2026-12-28</span> · 每周复跑一次 · 站挂了就换下一个</p>
 </footer>
 
-<script src="nav-data.js"></script>
-<script src="assets/app.js"></script>
+<script>window.NAV_DATA={"totals":{"tested":151,"online":84,"curated":59,"guarded":18},"sites":[{"name":"mp3down.cc","host":"mp3down.cc","url":"https://mp3down.cc","desc":"搜歌名进详情页，播放器加下载按钮，页面上没有一条广告脚本","cat":"直下","state":"online"},{"name":"米兔音乐","host":"qqmp3.vip","url":"https://www.qqmp3.vip","desc":"搜索即出列表，每条挂播放和下载，无需注册","cat":"直下","state":"online"},{"name":"音微网","host":"yinwe.com","url":"https://www.yinwe.com","desc":"结果带 LRC 歌词下载，页面有广告位，介意就开拦截","cat":"直下","state":"online"},{"name":"5nd 音乐网","host":"5nd.com","url":"https://www.5nd.com","desc":"老站，榜单和歌手页都在，部分功能要登录","cat":"直下","state":"online"},{"name":"疯狂音乐搜索","host":"music.myepoch.cn","url":"https://music.myepoch.cn","desc":"多站合一，一个入口打通几个平台","cat":"直下","state":"online"},{"name":"热门音乐","host":"music.rm123.cn","url":"https://music.rm123.cn","desc":"站点小但响应快，搜完一键下载","cat":"直下","state":"online"},{"name":"歌曲海","host":"gequhai.com","url":"https://www.gequhai.com","desc":"搜索框直出结果，MP3 品质","cat":"直下","state":"online"},{"name":"歌曲客","host":"gequke.com","url":"https://www.gequke.com","desc":"结果带歌手分页，一条条列清楚","cat":"直下","state":"online"},{"name":"送歌网","host":"songe.cc","url":"https://www.songe.cc","desc":"外链直链，适合做分享和铃声","cat":"直下","state":"online"},{"name":"i 音乐","host":"i.webos.im","url":"https://i.webos.im","desc":"外壳跳 ios.25pan.com/music，真身一次搜出 120 首","cat":"直下","state":"online"},{"name":"音乐搜索器","host":"flac.music.hi.cn","url":"https://flac.music.hi.cn","desc":"A/B/K 三套接口，下无损要手动切到 K","cat":"直下","state":"online"},{"name":"Flac Downloader","host":"flacdownloader.com","url":"https://flacdownloader.com","desc":"西语界面，FLAC 与 MP3 双档，回车就给下载","cat":"直下","state":"online"},{"name":"多站合一音乐搜索","host":"music.txqq.pro","url":"https://music.txqq.pro","desc":"一页挂 12 个平台入口，网易云到咪咕都在","cat":"直下","state":"online"},{"name":"好听轻音乐","host":"htqyy.com","url":"https://www.htqyy.com","desc":"轻音乐与纯音乐专精，曲单干净","cat":"直下","state":"online"},{"name":"MP3Download.one","host":"mp3download.one","url":"https://mp3download.one","desc":"跳转到歌曲客的搜索页，等于备用入口","cat":"直下","state":"online"},{"name":"无损音乐网","host":"wsyy99.com","url":"https://www.wsyy99.com","desc":"WAV/FLAC/DSD 全有，下载入口挂 VIP","cat":"无损","state":"online"},{"name":"51 无损音乐","host":"51flacmusic.com","url":"https://www.51flacmusic.com","desc":"FLAC/APE/WAV/DSD/DTS 齐全，注册后下载","cat":"无损","state":"online"},{"name":"无损音乐源","host":"gugutm.com","url":"https://www.gugutm.com","desc":"专辑页做得规整，下载按积分算","cat":"无损","state":"online"},{"name":"24bit 无损音乐网","host":"yinyuewusun.com","url":"https://yinyuewusun.com","desc":"主打 24BIT 母带，另有短视频解析入口","cat":"无损","state":"online"},{"name":"无损控","host":"wusunk.com","url":"https://wusunk.com","desc":"四种格式齐全，注册后能下，专辑更新快","cat":"无损","state":"online"},{"name":"音乐磁场（HiFiNi）","host":"hifini.org","url":"https://www.hifini.org","desc":"老牌无损社区，语种分区细，下载要登录","cat":"无损","state":"online"},{"name":"无损音乐磁场","host":"wsyycc.com","url":"https://wsyycc.com","desc":"华语日韩欧美 DJ 分区，可按歌名或歌手搜","cat":"无损","state":"online"},{"name":"麦帆无损音乐网","host":"myfum.com","url":"https://www.myfum.com","desc":"10 万首量级，FLAC 为主，注册下载","cat":"无损","state":"online"},{"name":"Hi-Res 中文网","host":"hires365.com","url":"https://www.hires365.com","desc":"24Bit/DSD 正品高解析，会员制","cat":"无损","state":"online"},{"name":"Hires 音乐网","host":"hirescn.com","url":"https://www.hirescn.com","desc":"24Bit 专区加视频专区，VIP 才能下","cat":"无损","state":"online"},{"name":"爱音乐网","host":"aiyiny.com","url":"https://www.aiyiny.com","desc":"WAV/FLAC/DSD 高速下载，注册后可见链接","cat":"无损","state":"online"},{"name":"捌零无损音乐论坛","host":"80wusun.com","url":"https://80wusun.com","desc":"老论坛，资源靠帖子和附件","cat":"无损","state":"online"},{"name":"享乐音乐论坛","host":"xlebbs.com","url":"https://www.xlebbs.com","desc":"发烧友社区，附件下载要账号和等级","cat":"无损","state":"online"},{"name":"无损音乐·车载","host":"ws.mba","url":"https://www.ws.mba","desc":"车载与 DJ 热歌整包下载","cat":"无损","state":"online"},{"name":"MP3Download.net","host":"mp3download.net","url":"https://mp3download.net","desc":"写着免账号，FLAC 与 MP3 双档","cat":"国际","state":"online"},{"name":"MP3Banana","host":"mp3banana.com","url":"https://mp3banana.com","desc":"界面干净，结果直接给下载按钮","cat":"国际","state":"online"},{"name":"MP3Juice","host":"mp3juice.is","url":"https://mp3juice.is","desc":"老牌聚合下载，靠搜索词拼接口","cat":"国际","state":"online"},{"name":"OkMusi","host":"okmusi.com","url":"https://okmusi.com","desc":"除了下载还带一堆免费音频工具","cat":"国际","state":"online"},{"name":"BigMP3","host":"bigmp3.org","url":"https://bigmp3.org","desc":"轻量无登录，搜到就能下","cat":"国际","state":"online"},{"name":"MP3Nest","host":"mp3nest.com","url":"https://mp3nest.com","desc":"下载之外能把歌词一起抓","cat":"国际","state":"online"},{"name":"Free-MP3-Download.online","host":"free-mp3-download.online","url":"https://www.free-mp3-download.online","desc":"自称 320kbps 与 FLAC 双档","cat":"国际","state":"online"},{"name":"FreeMP3s","host":"freemp3s.org","url":"https://freemp3s.org","desc":"分 Premium 与免费两档，免费档够用","cat":"国际","state":"online"},{"name":"MyGoMP3","host":"en1.mygomp3.com","url":"https://en1.mygomp3.com","desc":"英文站里响应最快的一批","cat":"国际","state":"online"},{"name":"FreeMP3Download","host":"freemp3download.org","url":"https://freemp3download.org","desc":"首页写明 320kbps，支持搜索和上传","cat":"国际","state":"online"},{"name":"cobalt","host":"cobalt.tools","url":"https://cobalt.tools","desc":"开源下载器，Spotify/YouTube/SoundCloud 等一站解析，能选容器和音轨，无广告","cat":"国际","state":"online"},{"name":"YTMP3","host":"ytmp3.la","url":"https://ytmp3.la","desc":"YouTube 链接转 MP3，输入框在首屏，转换后直接下载","cat":"国际","state":"online"},{"name":"SSYouTube","host":"ssyoutube.com","url":"https://ssyoutube.com","desc":"老牌 yt 转 mp3/mp4，粘链接选格式就行","cat":"国际","state":"online"},{"name":"SaveFrom","host":"savefrom.net","url":"https://savefrom.net","desc":"支持站点最多的转换器之一，网页版可用","cat":"国际","state":"online"},{"name":"Loader.to","host":"loader.to","url":"https://loader.to","desc":"整张播放列表批量转，页面有广告位","cat":"国际","state":"online"},{"name":"Jamendo","host":"jamendo.com","url":"https://www.jamendo.com","desc":"独立音乐人曲库，按 CC 授权分档，商用看具体条款","cat":"合法","state":"online"},{"name":"Free Music Archive","host":"freemusicarchive.org","url":"https://freemusicarchive.org","desc":"CC 授权音乐档案馆，按授权类型筛选","cat":"合法","state":"online"},{"name":"Mixkit","host":"mixkit.co","url":"https://mixkit.co/free-stock-music/","desc":"Envato 系的免费音乐与音效，商用许可写得清楚","cat":"合法","state":"online"},{"name":"Bensound","host":"bensound.com","url":"https://www.bensound.com","desc":"老牌免版税库，免费档要署名","cat":"合法","state":"online"},{"name":"Incompetech","host":"incompetech.com","url":"https://incompetech.com/music/royalty-free/music.html","desc":"Kevin MacLeod 的曲库，署名 CC BY 就能用","cat":"合法","state":"online"},{"name":"Freesound","host":"freesound.org","url":"https://freesound.org","desc":"音效与环境声的宝库，按 CC0 / CC BY 分档","cat":"合法","state":"online"},{"name":"2L","host":"2l.no","url":"https://www.2l.no","desc":"挪威唱片厂的 Hi-Res 测试样本，免费下载 FLAC 与 DSD，用来试耳机","cat":"合法","state":"online"},{"name":"Purple Planet","host":"purple-planet.com","url":"https://www.purple-planet.com","desc":"免版税背景音乐，网页内置播放器直接试听下载","cat":"合法","state":"online"},{"name":"Freeplay Music","host":"freeplaymusic.com","url":"https://freeplaymusic.com","desc":"分商用与个人两套授权，曲风偏影视配乐","cat":"合法","state":"online"},{"name":"Audionautix","host":"audionautix.com","url":"https://audionautix.com","desc":"Jason Shaw 的个人曲库，CC BY 4.0，商用署名即可","cat":"合法","state":"online"},{"name":"Internet Archive","host":"archive.org","url":"https://archive.org","desc":"公版录音、现场 bootleg、老唱片数字化，音频区能直接下原始文件","cat":"合法","state":"online"},{"name":"streamrip","host":"streamrip.app","url":"https://streamrip.app","desc":"Qobuz/Tidal/Deezer/SoundCloud 批量抓取，命令行，能出 FLAC","cat":"工具","state":"online"},{"name":"deemix","host":"deemix.org","url":"https://deemix.org","desc":"Deezer 下载器，图形界面，需要账号 token","cat":"工具","state":"online"},{"name":"spotdl","host":"spotdl.com","url":"https://spotdl.com","desc":"拿 Spotify 歌单反查 YouTube 音源，命令行批量下","cat":"工具","state":"online"},{"name":"Nicotine+","host":"nicotine-plus.org","url":"https://nicotine-plus.org","desc":"Soulseek 客户端，整张无损专辑主要靠这里找","cat":"工具","state":"online"},{"name":"lyricradar","host":"lyricradar.com","url":"https://lyricradar.com/","desc":"按一句歌词反查歌名与歌手，找不到歌名时用","cat":"国际","state":"online"},{"name":"Soundimage.org","host":"soundimage.org","url":"https://soundimage.org/","desc":"游戏与影视配乐库，CC 授权，按场景分类","cat":"合法","state":"online"},{"name":"fesliyanstudios","host":"fesliyanstudios.com","url":"https://fesliyanstudios.com/","desc":"免费音效与背景音乐，商用需署名","cat":"合法","state":"online"},{"name":"mp3jam","host":"mp3jam.org","url":"https://mp3jam.org/","desc":"桌面客户端，装好后批量搜歌下载","cat":"国际","state":"online"},{"name":"音乐解锁","host":"unlockmusic.ybyq.wang","url":"https://unlockmusic.ybyq.wang/","desc":"在线解密 NCM/QMC 加密音乐，把客户端缓存还原成 MP3","cat":"直下","state":"online"},{"name":"YouTube Converter","host":"notube.cc","url":"https://notube.cc/","desc":"YouTube 转 MP4/MP3，支持高清画质","cat":"国际","state":"online"},{"name":"MP3Juices.net","host":"mp3-juices.net","url":"https://mp3-juices.net/","desc":"按关键词跨站搜音频，结果直接给 MP3","cat":"国际","state":"online"},{"name":"Dirpy","host":"dirpy.com","url":"https://dirpy.com/","desc":"YouTube 转 MP3，也能录制网页视频","cat":"国际","state":"online"},{"name":"free-stock-music","host":"free-stock-music.com","url":"https://free-stock-music.com/","desc":"免版税音乐站，按风格与情绪分类","cat":"合法","state":"online"},{"name":"Online Video Converter","host":"onlinevideoconverter.pro","url":"https://onlinevideoconverter.pro/","desc":"老牌在线转换，粘链接转 MP3","cat":"国际","state":"online"},{"name":"X2Download","host":"x2download.app","url":"https://x2download.app/","desc":"YouTube 与 Facebook 视频转音频","cat":"国际","state":"online"},{"name":"MyFreeMP3","host":"myfreemp3.com.cn","url":"https://myfreemp3.com.cn/","desc":"网易云歌单解析下载，支持无损格式","cat":"直下","state":"online"},{"name":"YT5s","host":"yt5s.io","url":"https://yt5s.io/","desc":"YouTube 下载器，支持 1080p 与纯音频","cat":"国际","state":"online"},{"name":"MP3 Downloader","host":"b2.freemp3cloud.com","url":"https://b2.freemp3cloud.com/","desc":"FreeMP3Cloud 备用节点，关键词搜歌","cat":"国际","state":"online"},{"name":"把你的歌单带走","host":"playlistout.lengxiqwq.com","url":"https://playlistout.lengxiqwq.com/","desc":"网易云与 QQ 歌单导出成文本或 JSON","cat":"直下","state":"online"},{"name":"hooksounds","host":"hooksounds.com","url":"https://hooksounds.com/","desc":"免版税音乐库，免费档够日常使用","cat":"合法","state":"online"},{"name":"Flvto","host":"flvto.world","url":"https://flvto.world/","desc":"粘链接转 MP3 的老牌站，支持多平台","cat":"国际","state":"online"},{"name":"YTMP3.cc","host":"ytmp3.cc","url":"https://ytmp3.cc/","desc":"粘链接直接转 MP3，界面极简","cat":"国际","state":"online"},{"name":"GoMusic","host":"music.unmeta.cn","url":"https://music.unmeta.cn/","desc":"网易云歌单导出与跨平台迁移","cat":"直下","state":"online"},{"name":"ccMixter","host":"ccmixter.org","url":"https://ccmixter.org/","desc":"CC 授权的混音与采样社区，可商用","cat":"合法","state":"online"},{"name":"looperman","host":"looperman.com","url":"https://looperman.com/","desc":"免费 loop 与采样库，做 beat 用","cat":"合法","state":"online"},{"name":"Free Sound Clips","host":"soundbible.com","url":"https://soundbible.com/","desc":"免费音效片段，按 CC 授权分档","cat":"合法","state":"online"},{"name":"免费音乐下载","host":"1mp3.top","url":"https://1mp3.top/","desc":"中文搜歌直下 MP3，界面极简","cat":"直下","state":"online"},{"name":"allflac","host":"allflac.com","url":"https://allflac.com/","desc":"全球 FLAC 归档，注册后下载整张专辑","cat":"无损","state":"online"},{"name":"Free MP3 Downloader","host":"freemp3.media","url":"https://freemp3.media/","desc":"关键词搜歌，结果直接给 MP3 文件","cat":"国际","state":"online"}]};</script>
+<script>
+﻿/* 音乐站地图 — 交互层：过滤 + FLIP + 3D 倾斜 + 计数
+   原则：所有动效只改 transform / opacity，不触发重排重绘 */
+(function () {
+  const DATA = window.NAV_DATA;
+  if (!DATA) return;
+
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+  const q = document.getElementById("q");
+  const chips = [...document.querySelectorAll(".chip")];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const CAT_LABEL = { 直下: "DIRECT", 无损: "LOSSLESS", 国际: "GLOBAL", 合法: "LICENSED", 工具: "TOOLS", 其它: "OTHER" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function cardHTML(s) {
+    return `<a class="card" href="${s.url}" target="_blank" rel="noopener noreferrer" data-cat="${s.cat}" data-key="${(s.name + " " + s.host + " " + s.desc).toLowerCase()}">
+      <span class="card__top">
+        <span class="card__cat">${CAT_LABEL[s.cat] || "OTHER"}</span>
+        <span class="card__state"><i></i>在线</span>
+      </span>
+      <h3 class="card__name">${esc(s.name)}</h3>
+      <span class="card__host">${esc(s.host)}</span>
+      <p class="card__desc">${esc(s.desc || "实测可直接打开")}</p>
+      <span class="card__go">打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg></span>
+    </a>`;
+  }
+
+  grid.innerHTML = DATA.sites.map(cardHTML).join("");
+  const cards = [...grid.children];
+
+  /* ---------- 计数：700ms 内一次到位，easeOutExpo ---------- */
+  const T = DATA.totals || {};
+  const totals = [T.tested || 0, T.online || 0, T.curated || 0, 5];
+  document.querySelectorAll("[data-count]").forEach((el, i) => {
+    const target = totals[i] != null ? totals[i] : +el.dataset.count;
+    if (reduce) { el.textContent = target; return; }
+    const t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min(1, (now - t0) / 700);
+      el.textContent = Math.round(target * (1 - Math.pow(2, -10 * p)));
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    })(t0);
+  });
+
+  /* ---------- 分类计数 ---------- */
+  const counts = { all: DATA.sites.length };
+  DATA.sites.forEach((s) => (counts[s.cat] = (counts[s.cat] || 0) + 1));
+  document.getElementById("c-all").textContent = counts.all;
+  ["直下", "无损", "国际", "合法", "工具"].forEach((c) => {
+    const el = document.getElementById("c-" + c);
+    if (el) el.textContent = counts[c] || 0;
+  });
+
+  /* ---------- 3D 倾斜 + 高光：pointermove 节流到一帧一次 ---------- */
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    let raf = 0;
+    let lastEvent = null;
+    grid.addEventListener("pointermove", (e) => {
+      lastEvent = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const card = lastEvent.target.closest(".card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        const px = (lastEvent.clientX - r.left) / r.width;
+        const py = (lastEvent.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 7).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+    });
+    grid.addEventListener("pointerleave", () => {
+      cards.forEach((c) => {
+        c.style.setProperty("--rx", "0deg");
+        c.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---------- 过滤 + FLIP ---------- */
+  let activeCat = "all";
+  let term = "";
+
+  function matches(card) {
+    if (activeCat !== "all" && card.dataset.cat !== activeCat) return false;
+    if (!term) return true;
+    return card.dataset.key.includes(term);
+  }
+
+  function applyFilter() {
+    const first = new Map();
+    cards.forEach((c) => { if (!c.hidden) first.set(c, c.getBoundingClientRect()); });
+
+    let shown = 0;
+    cards.forEach((c) => {
+      const hit = matches(c);
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
+    empty.hidden = shown > 0;
+
+    if (reduce) return;
+
+    cards.forEach((c) => {
+      if (c.hidden || !first.has(c)) return;
+      const a = first.get(c);
+      const b = c.getBoundingClientRect();
+      const dx = a.left - b.left;
+      const dy = a.top - b.top;
+      if (!dx && !dy) return;
+      c.style.transition = "none";
+      c.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      requestAnimationFrame(() => {
+        c.style.transition = "";
+        c.style.transform = "";
+      });
+    });
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-selected", "false");
+      });
+      chip.classList.add("is-active");
+      chip.setAttribute("aria-selected", "true");
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  let timer = 0;
+  q.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      term = q.value.trim().toLowerCase();
+      applyFilter();
+    }, 70);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== q) {
+      e.preventDefault();
+      q.focus();
+    }
+    if (e.key === "Escape" && document.activeElement === q) {
+      q.value = "";
+      term = "";
+      applyFilter();
+    }
+  });
+
+  /* ---------- sticky 状态偏移 ---------- */
+  const controls = document.querySelector(".controls");
+  const sentinel = document.createElement("div");
+  sentinel.setAttribute("aria-hidden", "true");
+  controls.parentNode.insertBefore(sentinel, controls);
+  new IntersectionObserver(([e]) => controls.classList.toggle("is-stuck", !e.isIntersecting), { threshold: 1 }).observe(sentinel);
+
+})();
+
+
+</script>
 </body>
 </html>
