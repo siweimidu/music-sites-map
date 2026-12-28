@@ -7,7 +7,6 @@
   const empty = document.getElementById("empty");
   const q = document.getElementById("q");
   const chips = [...document.querySelectorAll(".chip")];
-  const deadList = document.getElementById("dead-list");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const STATE_LABEL = { online: "在线", guarded: "需过验证", offline: "已失效" };
@@ -34,11 +33,6 @@
 
   grid.innerHTML = DATA.sites.map(cardHTML).join("");
 
-  /* ---------------- 失效清单 ---------------- */
-  deadList.innerHTML = DATA.dead
-    .map((d) => `<li><i aria-hidden="true"></i><b>${esc(d.host)}</b><span>${esc(d.reason || "不可用")}</span></li>`)
-    .join("");
-
   /* ---------------- 计数 ---------------- */
   const counts = { all: DATA.sites.length };
   DATA.sites.forEach((s) => (counts[s.cat] = (counts[s.cat] || 0) + 1));
@@ -50,7 +44,7 @@
 
   /* ---------------- count-up ---------------- */
   const T = DATA.totals || {};
-  const totals = [T.tested || 0, T.online || 0, T.guarded || 0, T.offline || 0];
+  const totals = [T.tested || 0, T.online || 0, T.curated || 0, 5];
   document.querySelectorAll("[data-count]").forEach((el, i) => {
     const target = totals[i] != null ? totals[i] : +el.dataset.count;
     if (reduce) { el.textContent = target; return; }
