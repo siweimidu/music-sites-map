@@ -1,4 +1,4 @@
-// 生成 6 语言词典 + 繁体描述，产出 i18n.js（构建时内联）
+﻿// 生成 6 语言词典 + 繁体描述，产出 i18n.js（构建时内联）
 import fs from "node:fs";
 const D = "D:/deepseek-harness/default-workspace/music-nav";
 const d = JSON.parse(fs.readFileSync(D + "/nav-data.json", "utf8"));
@@ -44,7 +44,7 @@ const UI = {
     note4: "收录标准：只收当场能正常打开的站。命令行判死的用真实浏览器复查，仍停在验证页或打不开的直接剔除。",
     footerLine: "前三类多为第三方解析站或资源站，下载内容归版权方；「可商用」一栏的 CC 授权作品按对应条款署名即可商用。",
     footerMeta: "数据生成于 2026-12-28 · 每周复跑一次 · 站挂了就换下一个",
-    github: "我的 GitHub", lang: "语言",
+    github: "GitHub", lang: "语言",
     tpl: { direct: "搜歌名直接下载", converter: "粘链接转成音频", licensed: "免版税，可商用", selfHost: "命令行 / 客户端工具", lossless: "有无损格式", account: "需注册", noAccount: "无需注册", ads: "有广告位" },
   },
   "zh-TW": {
@@ -66,7 +66,7 @@ const UI = {
     note4: "收錄標準：只收當場能正常開啟的站。命令列判死的用真實瀏覽器複查，仍停在驗證頁或打不開的直接剔除。",
     footerLine: "前三類多為第三方解析站或資源站，下載內容歸版權方；「可商用」一欄的 CC 授權作品按對應條款署名即可商用。",
     footerMeta: "資料生成於 2026-12-28 · 每週複跑一次 · 站掛了就換下一個",
-    github: "我的 GitHub", lang: "語言",
+    github: "GitHub", lang: "語言",
     tpl: { direct: "搜歌名直接下載", converter: "貼連結轉成音訊", licensed: "免版稅，可商用", selfHost: "命令列 / 客戶端工具", lossless: "有無損格式", account: "需註冊", noAccount: "無需註冊", ads: "有廣告位" },
   },
   en: {
@@ -88,7 +88,7 @@ const UI = {
     note4: "Listing rule: only sites that opened cleanly were kept. Anything dead from the command line got a second look in a real browser; still blocked or broken meant removal.",
     footerLine: "The first three groups are third-party parsers or archives — downloaded content belongs to its rights holders. CC-licensed tracks in the Licensed group can be used commercially with attribution.",
     footerMeta: "Data generated 2026-12-28 · re-run weekly · if a site dies, move on",
-    github: "My GitHub", lang: "Language",
+    github: "GitHub", lang: "Language",
     tpl: { direct: "Search a track and download", converter: "Paste a link, get audio", licensed: "Royalty-free, commercial use", selfHost: "CLI or desktop tool", lossless: "FLAC available", account: "Sign-up needed", noAccount: "No account needed", ads: "Has ad slots" },
   },
   vi: {
@@ -110,7 +110,7 @@ const UI = {
     note4: "Tiêu chí: chỉ giữ trang mở được ngay. Trang bị đánh chết từ dòng lệnh sẽ được thử lại bằng trình duyệt thật; vẫn chặn thì loại.",
     footerLine: "Ba nhóm đầu phần lớn là trang phân tích hoặc kho tài nguyên của bên thứ ba — nội dung tải về thuộc chủ bản quyền. Nhạc CC trong nhóm Bản quyền mở dùng thương mại được nếu ghi nguồn.",
     footerMeta: "Dữ liệu tạo 2026-12-28 · chạy lại hằng tuần · trang chết thì đổi trang khác",
-    github: "GitHub của tôi", lang: "Ngôn ngữ",
+    github: "GitHub", lang: "Ngôn ngữ",
     tpl: { direct: "Tìm bài và tải trực tiếp", converter: "Dán liên kết, nhận âm thanh", licensed: "Miễn phí bản quyền, dùng thương mại", selfHost: "Công cụ dòng lệnh hoặc desktop", lossless: "Có định dạng lossless", account: "Cần đăng ký", noAccount: "Không cần tài khoản", ads: "Có chỗ quảng cáo" },
   },
   ko: {
@@ -132,7 +132,7 @@ const UI = {
     note4: "수록 기준: 그 자리에서 정상적으로 열린 곳만 남겼습니다. 명령줄에서 죽은 곳은 실제 브라우저로 다시 확인했고, 여전히 막히면 제외했습니다.",
     footerLine: "앞의 세 갈래는 대부분 제3자 파서나 자료 사이트이며 내려받은 콘텐츠의 권리는 권리자에게 있습니다. 라이선스 갈래의 CC 음원은 출처를 밝히면 상업적 사용이 가능합니다.",
     footerMeta: "데이터 생성 2026-12-28 · 매주 재검증 · 죽은 사이트는 다음 것으로",
-    github: "내 GitHub", lang: "언어",
+    github: "GitHub", lang: "언어",
     tpl: { direct: "곡명으로 검색해 바로 다운로드", converter: "링크를 붙여 오디오로 변환", licensed: "로열티 프리, 상업적 사용 가능", selfHost: "명령줄 또는 데스크톱 도구", lossless: "무손실 지원", account: "가입 필요", noAccount: "가입 불필요", ads: "광고 자리 있음" },
   },
   ja: {
@@ -154,7 +154,7 @@ const UI = {
     note4: "収録基準：その場で正常に開いたものだけ。コマンドラインで落ちたものは実ブラウザで再確認し、それでも遮断されるなら除外。",
     footerLine: "最初の 3 分類は主に第三者の解析サイトや資料サイトで、取得した内容の権利は権利者に帰属します。ライセンス分類の CC 音源はクレジット表記で商用利用できます。",
     footerMeta: "データ生成 2026-12-28 · 週次で再検証 · 落ちたら次へ",
-    github: "My GitHub", lang: "言語",
+    github: "GitHub", lang: "言語",
     tpl: { direct: "曲名で検索して直接ダウンロード", converter: "リンクを貼って音声に変換", licensed: "ロイヤリティフリー、商用可", selfHost: "コマンドライン / デスクトップ", lossless: "ロスレス対応", account: "登録が必要", noAccount: "登録不要", ads: "広告枠あり" },
   },
 };
@@ -179,3 +179,4 @@ fs.writeFileSync(D + "/i18n.json", JSON.stringify({ ui: UI }, null, 1));
 fs.writeFileSync(D + "/nav-data.json", JSON.stringify(d, null, 1));
 fs.writeFileSync(D + "/nav-data.js", "window.NAV_DATA=" + JSON.stringify(d).replace(/</g, "\\u003c") + ";", "utf8");
 console.log("langs", Object.keys(UI).length, "| tw sample:", d.sites[0].descTw, "| en sample:", d.sites[0].descI18n.en);
+
